@@ -12,4 +12,4 @@ The evidence tables, kept as plain CSV files that open in Excel. See `ARCHITECTU
 | `lists.csv` | Allowed values | All |
 | `approvals.csv` | Owner approvals the checks rely on | T2 |
 
-Empty for now. Each file is added by the ticket that needs it, after its structure is agreed with the owner.
+Empty for now. T0 creates every file with its column headers; T1–T3 fill them, each after its structure is agreed with the owner.
