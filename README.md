@@ -14,9 +14,22 @@ Official tourism evidence already exists across DOSM, MOTAC and Tourism Malaysia
 2. **Priority Indicator Set & Linkage Matrix:** about 12–14 indicators, and which ones are read together for each policy question.
 3. **Framework:** how to Organise, Connect, Assess and Interpret the evidence, ending in a finding, a key issue and a policy implication.
 
+## Where things are
+
+| Path | What it is |
+|---|---|
+| [`brief/project-brief.md`](brief/project-brief.md) | The governing brief: purpose, scope, outputs and definition of done |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | How the outputs are built, checked and reviewed |
+| [`CLAUDE.md`](CLAUDE.md) | Standing rules for the AI agent |
+| `data/` | Evidence tables as CSV files (T1, T2) |
+| `framework/` | The framework document (T3) |
+| `checks/` | The script that checks the files on every pull request |
+| `site/` | The script that builds a read-only web page |
+| `reviews/` | Independent review findings for each output |
+
 ## Status
 
-Set-up stage. The project brief and architecture are being added through a pull request. No data or outputs have been added yet.
+Set-up stage. The brief and architecture are in place. No data or outputs have been added yet. Next: agree the structure of the Evidence Map (T1).
 
 ## Ground rules
 
