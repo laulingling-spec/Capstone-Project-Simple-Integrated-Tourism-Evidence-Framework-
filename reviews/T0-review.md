@@ -42,4 +42,6 @@ The reviewer read the diff against the ticket, ran the tests and the script, and
 | 7 | Minor | `Data status:` must start its own line; T3 authors need to know. | **Fixed.** ARCHITECTURE.md section 5 now states the exact line shape. |
 | 8 | Minor | `splitlines()` splits on unusual line-break characters. | **Fixed.** The file is read with `csv` and `newline=""`, as Python's documentation recommends. |
 
+**Re-check:** the reviewer re-ran its edge cases against the fixes and reported the build clean. It also confirmed that CRLF line endings, quoted line breaks, an explicit `:443` port and an upper-case host all pass. One note, not a finding: a future official domain with only two parts would need the domain rule relaxed then.
+
 No findings are left unresolved.
