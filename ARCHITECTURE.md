@@ -1,7 +1,7 @@
 # Architecture: Simple Integrated Tourism Evidence Framework
 
 **Services Industry Division, Ministry of Economy, Malaysia**
-Status: draft for agreement · 3 December 2026 · Owner: Lau Ling Ling
+Status: agreed · updated 3 December 2026 to match [`TICKETS.md`](TICKETS.md) · Owner: Lau Ling Ling
 
 The [project brief](brief/project-brief.md) says *what* we are building and *why*. This document says *how*: where the evidence is kept, how the three outputs are produced from it, how changes are checked, and what we are deliberately not building. If this document and the brief ever disagree, the brief wins.
 
@@ -16,7 +16,7 @@ The [project brief](brief/project-brief.md) says *what* we are building and *why
 | D3 | A **read-only web page** is generated from the CSV and Markdown files by one short script. | Policymakers can browse the evidence map, the matrix and the framework in one place. | One small script to maintain. |
 | D4 | **No database, no sign-in, no personal data.** | Everything is published official statistics, so there is nothing private to protect. | No per-user views or comments on the page itself. |
 | D5 | **GitHub** holds the files and their history. Every change goes through a pull request (a proposed change that is reviewed before it is accepted). | Every change is reviewable and can be undone. | One more tool for the team to learn. |
-| D6 | **No public deployment until Lau Ling Ling approves it.** Until then the page is built locally and shared as files. | This is Ministry work, and a public page is hard to take back. | Sharing the page by link waits for that approval. |
+| D6 | **No public deployment until Lau Ling Ling approves it.** Until then the page is built locally and shared as files. The mockups in `mockups/` are the one exception: they hold placeholder data only, and the owner approved hosting them on Vercel on that basis. | This is Ministry work, and a public page is hard to take back. | Sharing the page by link waits for that approval. |
 | D7 | **One language, Python,** for both the checks and the page. | One thing to install and learn; Python is common in statistics teams. | Less polished web tooling than a full web framework. |
 
 **What the repo holds.** Mostly *metadata about* the evidence (who publishes what, how it is defined, how often, for which areas), not the statistics themselves. The only figures in the repo are the few values used in the framework's worked examples, each with its source and period (section 5).
@@ -24,7 +24,7 @@ The [project brief](brief/project-brief.md) says *what* we are building and *why
 ## 2. How the pieces fit
 
 ```
-Official releases (DOSM TSA, MOTAC, Tourism Malaysia)
+Official releases (DOSM TSA, MOTAC, Tourism Malaysia, other official government bodies)
         │  reviewed by hand; we do not collect new data
         ▼
 data/sources.csv + data/excluded.csv ──► T1 Evidence Map
@@ -41,17 +41,20 @@ checks/validate.py  ──► runs on every pull request; blocks a merge that br
 site/build.py       ──► builds the read-only web page from all of the above
 ```
 
-Each output builds on the one before it, matching the brief's ticket order (T1, then T2, then T3). Nothing flows backwards: an indicator can only exist if its source is in the Evidence Map. If T2 or T3 needs a new source, T1 is updated first, so the Evidence Map stays the single record of sources.
+Each output builds on the one before it, matching the brief's ticket order (T1, then T2, then T3). T0 sets up the files and checks first; T4 builds the page last. See [`TICKETS.md`](TICKETS.md). Nothing flows backwards: an indicator can only exist if its source is in the Evidence Map. If T2 or T3 needs a new source, T1 is updated first, so the Evidence Map stays the single record of sources.
 
 ## 3. Repository layout
 
 ```
 README.md               What this is and how to open it
 ARCHITECTURE.md         This document
+TICKETS.md              The five build tickets (T0–T4), their order and definition of done
 CLAUDE.md               Standing rules for the AI agent (scope, definitions of done, review step)
 brief/
   project-brief.md      The governing brief (the only copy in the repo)
-data/
+.github/
+  workflows/validate.yml  Runs checks/validate.py on every pull request (T0)
+data/                   All files created empty in T0, filled in T1–T3
   sources.csv           Evidence Map (T1)
   excluded.csv          Series checked and left out, with reasons (T1)
   indicators.csv        Priority Indicator Set (T2)
@@ -64,9 +67,10 @@ framework/
 checks/
   validate.py           Checks the files against the rules in section 6
 site/
-  build.py              Builds the read-only web page into site/output/
+  build.py              Builds the read-only web page into site/output/ (T4)
+mockups/                Static mockups of the 7 screens, placeholder data only
 reviews/
-  T1-review.md, ...     Independent review findings for each output, and how each was resolved
+  T0-review.md ... T4-review.md   Independent review findings for each ticket, and how each was resolved
 ```
 
 ## 4. Data model
@@ -74,14 +78,14 @@ reviews/
 Each table has one row per item. IDs are short and stable (for example `S01`, `I01`, `G01`) so that tables can point at each other. Columns marked **DoD** are required by the brief's definition of done and must not be empty.
 
 **Allowed values** (kept in `data/lists.csv`, so they can be changed without touching the script):
-- **Custodian:** DOSM, MOTAC, Tourism Malaysia. Other official bodies are added only on the owner's agreement (open question 1).
+- **Custodian:** DOSM, MOTAC, Tourism Malaysia. Other official government bodies (for example Bank Negara Malaysia or the Civil Aviation Authority of Malaysia) are added, with their official domain, when T1 first uses them. Non-official sources (industry bodies, companies, media, academic papers) stay out (open question 1, resolved).
 - **Official domains:** `dosm.gov.my`, `motac.gov.my`, `tourism.gov.my` (including subdomains such as `data.tourism.gov.my`). Others added with their custodian.
 - **Lens:** demand and visitor profile, economic value, supply and connectivity (the three **core** lenses); geography, sustainability (supporting).
 - **Policy question:** PQ1 Value, PQ2 Capacity, PQ3 Geography.
 - **Geographic coverage:** National, State, National and State. Anything below state level is out of scope and goes to `excluded.csv`.
 - **Frequency:** annual, quarterly, monthly, ad hoc.
 - **Gap status:** partial, missing, none found.
-- **Read-with groups:** each group's label, its policy question and a one-line purpose, e.g. `PQ2-A | PQ2 | demand vs accommodation supply`.
+- **Read-with groups** (added in T2): each group's label, its policy question and a one-line purpose, e.g. `PQ2-A | PQ2 | demand vs accommodation supply`.
 
 ### 4.1 `sources.csv` — Evidence Map (T1)
 
@@ -153,7 +157,7 @@ The matrix on the web page (indicators down the side, PQ1–PQ3 across the top, 
 | related_source_id | The source it relates to, if any | |
 | found_in | T1, T2 or T3 | ✓ |
 
-The T1 "gaps listed separately" list is the rows where `found_in` is T1. A gap is a record, never an estimate. If official evidence is missing, we write a gap row; we do not fill the hole with our own figures (brief, out of scope).
+The T1 "gaps listed separately" list is the rows where `found_in` is T1. A policy question's gap status is its most serious gap row (missing, then partial, then none found), and its one-line basis is that row's basis. A gap is a record, never an estimate. If official evidence is missing, we write a gap row; we do not fill the hole with our own figures (brief, out of scope).
 
 ## 5. The framework document (T3)
 
@@ -190,27 +194,29 @@ The T1 "gaps listed separately" list is the rows where `found_in` is T1. A gap i
 | Every `read_with_group` is a listed group belonging to the same policy question | Data model |
 | Each policy question has at least one gap row with a status and a basis | T2 DoD |
 | `framework.md` has all required headings; each worked example cites only priority indicator IDs and has a `Data status` line | T3 DoD |
+| IDs are unique; every `related_source_id` exists; every excluded URL is on an official domain; no `latest_period` is in the future | Data model |
 
 Some things a script cannot judge: whether every release was checked, whether a definition is faithful to its source, whether a test rule really works on the data, whether worked-example values really are latest-period data when they say so, whether an implication strays into prescribing policy, or whether the right indicators were chosen. Those are covered by the independent review (section 8).
 
 ## 7. The read-only web page
 
-- **What it shows:** four pages: Evidence Map (filterable by custodian, lens and policy question, with excluded series listed), Indicator Set, Linkage Matrix, and Framework. Gaps appear on each page where they apply, and on their own list.
+- **What it shows:** the 7 screens agreed with the owner and drawn in `mockups/`: Overview; Evidence Map (filterable by custodian, lens and policy question, with excluded series listed); Priority Indicator Set; Linkage Matrix; Framework (with the three worked examples inline); a Policy Question page, one each for PQ1, PQ2 and PQ3; and Evidence Gaps. Gaps also appear on each page where they apply. A policy question's gap status is its most serious gap row (missing, then partial, then none found).
 - **How it is built:** `site/build.py` reads the CSV and Markdown files and writes plain HTML files into `site/output/`. There is no server code, no database and no form. The guide's full web stack (TanStack Start, Neon, sign-in) is not needed, because nothing is ever written back.
-- **Where it runs:** opened locally, or the HTML files shared directly. **No hosting at a web address until Lau Ling Ling approves it** (D6). If she does, the same files can go on a static host such as Vercel, with access limited to Ministry staff if needed. That is a hosting setting, not a change to this design.
+- **Where it runs:** opened locally, or the HTML files shared directly. **No hosting at a web address until Lau Ling Ling approves it** (D6). The placeholder mockups on Vercel do not count as that approval. If she does, the same files can go on a static host such as Vercel, with access limited to Ministry staff if needed. That is a hosting setting, not a change to this design.
 - **Every figure shown links to its official source** and shows its period, so readers can check it.
 
-The page is built last. T1 and T2 are useful as CSV files on their own.
+The page is ticket T4. It can start after T1 using the data then available, and finishes last, after T3. T1 and T2 are useful as CSV files on their own.
 
 ## 8. How work is done
 
 This follows the Build With Me method and the project's standing rules.
 
-1. **One ticket per output:** T1 Evidence Map, T2 Priority Indicator Set & Linkage Matrix, T3 Framework, then the web page.
+1. **Five tickets** (full detail in [`TICKETS.md`](TICKETS.md)): T0 Data files and checks; then one ticket per output, T1 Evidence Map, T2 Priority Indicator Set & Linkage Matrix, T3 Framework; then T4 the web page.
+   Each ticket is reviewed by a different model before it is built (ticket review).
 2. **Discuss before building:** the structure of each output is agreed with Lau Ling Ling before it is drafted.
 3. **Small pull requests:** each ticket lands as one or more small, reviewable changes on its own branch.
-4. **Checks pass:** `checks/validate.py` reports no failures.
-5. **Independent review:** a different model reviews the draft against the brief's definition of done and scope rules. Its findings, and how each was fixed or answered, are saved in `reviews/`. The owner sees the draft only when no issue is left unresolved.
+4. **Checks pass:** `checks/validate.py` reports no failures (from T0 onwards; it runs automatically on every pull request).
+5. **Independent review:** a different model reviews the draft against the brief's definition of done and scope rules. Its findings, and how each was fixed or answered, are saved in `reviews/Tn-review.md`. The owner sees the draft only when no issue is left unresolved.
 6. **Lau Ling Ling signs off and merges.**
 
 `CLAUDE.md` in the repo holds the standing rules for the AI agent: read the brief first, stay in scope, official evidence only, record gaps, no invented indicators, no prescribed policy, and run the review step.
@@ -233,7 +239,7 @@ This follows the Build With Me method and the project's standing rules.
 
 ## 11. Open questions
 
-1. **Other official bodies:** besides DOSM, MOTAC and Tourism Malaysia, may we cite others (for example Bank Negara Malaysia or state agencies)? Each would be added to the allowed lists on agreement.
+1. ~~**Other official bodies**~~ **Resolved 3 Dec 2026:** other official government bodies may be cited, each recorded in the Evidence Map with its custodian and official domain. Non-official sources stay out.
 2. **Upkeep:** who updates the data after the project, and how often should `checked_on` be refreshed?
 3. **Audience of the web page:** internal Ministry only, or public later? This decides the hosting setting under D6.
 

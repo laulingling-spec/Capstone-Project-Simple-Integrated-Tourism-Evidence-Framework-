@@ -93,9 +93,13 @@ These rules apply to every piece of work in this project.
 
 | # | Ticket | Depends on | Done when |
 |---|---|---|---|
-| T1 | Evidence Map: agree structure, draft, review | Brief agreed | Its definition of done is met and the owner signs off |
+| T0 | Data files and checks: empty tables, allowed values, `checks/validate.py` running on every pull request | Brief and architecture agreed | Every rule in the architecture is checked and tested both ways, and the owner signs off |
+| T1 | Evidence Map: agree structure, draft, review | T0 | Its definition of done is met and the owner signs off |
 | T2 | Priority Indicator Set & Linkage Matrix: agree structure, draft, review | T1 | Its definition of done is met and the owner signs off |
 | T3 | Framework: agree structure, draft, review | T2 (structure can be agreed alongside T2) | Its definition of done is met and the owner signs off |
+| T4 | Read-only web page: the 7 agreed screens built from the files, not published | T0; starts after T1, finishes after T3 | Every screen is built from the real files, every figure links to its official source, and the owner signs off |
+
+T0 and T4 are tooling, not outputs. Each ticket's scope, out of scope, data touched, risk and full definition of done are in [`TICKETS.md`](../TICKETS.md).
 
 If T2 or T3 needs a source that is not in the Evidence Map, T1 is updated first, so the Evidence Map stays the single record of sources.
 

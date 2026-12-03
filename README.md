@@ -20,16 +20,18 @@ Official tourism evidence already exists across DOSM, MOTAC and Tourism Malaysia
 |---|---|
 | [`brief/project-brief.md`](brief/project-brief.md) | The governing brief: purpose, scope, outputs and definition of done |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | How the outputs are built, checked and reviewed |
+| [`TICKETS.md`](TICKETS.md) | The five build tickets (T0–T4), their order and definition of done |
 | [`CLAUDE.md`](CLAUDE.md) | Standing rules for the AI agent |
 | `data/` | Evidence tables as CSV files (T1, T2) |
 | `framework/` | The framework document (T3) |
 | `checks/` | The script that checks the files on every pull request |
 | `site/` | The script that builds a read-only web page |
-| `reviews/` | Independent review findings for each output |
+| `reviews/` | Independent review findings for each ticket |
+| `mockups/` | Static mockups of the web page (placeholder data only) |
 
 ## Status
 
-Set-up stage. The brief and architecture are in place. No data or outputs have been added yet. Next: agree the structure of the Evidence Map (T1).
+Set-up stage. The brief, architecture and tickets are in place. No data or outputs have been added yet. Next: T0, data files and checks.
 
 ## Ground rules
 

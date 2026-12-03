@@ -2,8 +2,9 @@
 
 - Read `brief/project-brief.md` first. Anything it lists as out of scope stays out. If this file and the brief disagree, the brief wins.
 - Read `ARCHITECTURE.md` before changing any file; keep to its layout and data model.
+- Work one ticket at a time from `TICKETS.md` (T0–T4), in its order, and stay within that ticket's scope.
 - Agree the structure of each output with the owner before drafting it.
-- Official, published evidence only (DOSM, MOTAC, Tourism Malaysia, or bodies the owner has added). Every source has a link on an official domain.
+- Official, published evidence only (DOSM, MOTAC, Tourism Malaysia, or another official government body such as Bank Negara Malaysia; no industry, company, media or academic sources). Every source has a link on an official domain.
 - Never invent or estimate an indicator. Missing evidence becomes a row in `data/gaps.csv`.
 - An implication says what the evidence means, never what the Ministry should do.
 - Nothing below state level, no forecasting, no econometric modelling.
