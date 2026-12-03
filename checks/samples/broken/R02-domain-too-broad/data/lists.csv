@@ -1,0 +1,29 @@
+list,value,belongs_to,description
+custodian,DOSM,,Department of Statistics Malaysia
+custodian,MOTAC,,"Ministry of Tourism, Arts and Culture Malaysia"
+custodian,Tourism Malaysia,,Malaysia Tourism Promotion Board
+domain,dosm.gov.my,DOSM,
+domain,gov.my,DOSM,Includes subdomains
+domain,motac.gov.my,MOTAC,Includes subdomains
+domain,tourism.gov.my,Tourism Malaysia,"Includes subdomains, e.g. data.tourism.gov.my"
+lens,demand and visitor profile,core,
+lens,economic value,core,
+lens,supply and connectivity,core,
+lens,geography,supporting,
+lens,sustainability,supporting,
+policy_question,PQ1,,Value: Is tourism growth translating into greater economic value?
+policy_question,PQ2,,Capacity: Is capacity aligned with tourism demand?
+policy_question,PQ3,,"Geography: Where are demand, value and capacity concentrated?"
+coverage,National,,
+coverage,State,,
+coverage,National and State,,
+frequency,annual,,
+frequency,quarterly,,
+frequency,monthly,,
+frequency,ad hoc,,
+gap_status,missing,,Most serious
+gap_status,partial,,
+gap_status,none found,,Least serious
+read_with_group,PQ1-A,PQ1,SAMPLE value added vs expenditure
+read_with_group,PQ2-A,PQ2,SAMPLE arrivals vs room supply
+read_with_group,PQ3-A,PQ3,SAMPLE state arrivals vs state rooms

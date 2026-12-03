@@ -29,4 +29,17 @@ Read cold before the build. Three blocking, eleven should-fix and three minor fi
 
 ## Draft review
 
-_To follow after the build._
+The reviewer read the diff against the ticket, ran the tests and the script, and tried its own edge cases on copies of the sample set. All five "Done when" items were met, apart from the two the reviewer flagged: the merge block, which is an owner setting (ticket review #3), and this section itself. Four should-fix and four minor findings. All resolved below; the reviewer then checked the fixes.
+
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| 1 | Should fix | A backslash in the host (`https://evil.example\.dosm.gov.my/x`) passed the official-domain check; browsers would go to `evil.example`. | **Fixed.** URLs with a backslash, space or control character are rejected, and the host must be plain letters, digits, dots and hyphens. New broken sample `R05-url-backslash-host`. |
+| 2 | Should fix | `latest_period` `0000` crashed the script instead of failing. | **Fixed.** Years before 1900 fail as a format error (R07). New broken sample `R07-period-year-zero`. |
+| 3 | Should fix | An approval value like `²` crashed the script. | **Fixed.** Only the digits 0–9 count as a number. New broken sample `R07-approval-value-not-number`. |
+| 4 | Should fix | A malformed URL (`https://[bad`) crashed the script. | **Fixed.** A URL that cannot be read fails R05. New broken sample `R05-url-malformed`. |
+| 5 | Minor | R13 counted a gap row with a disallowed status or a placeholder basis. | **Fixed.** Only rows with an allowed status and a real basis count. The old `R07-gap-status-not-allowed` sample now rightly fails R13 too, so it was replaced by `R07-gap-found-in-not-allowed`. |
+| 6 | Minor | A too-broad domain such as `gov.my` in `lists.csv` would make any `*.gov.my` site count as official. | **Fixed.** A domain must be a bare host name of at least three parts (R02). New broken sample `R02-domain-too-broad`. |
+| 7 | Minor | `Data status:` must start its own line; T3 authors need to know. | **Fixed.** ARCHITECTURE.md section 5 now states the exact line shape. |
+| 8 | Minor | `splitlines()` splits on unusual line-break characters. | **Fixed.** The file is read with `csv` and `newline=""`, as Python's documentation recommends. |
+
+No findings are left unresolved.

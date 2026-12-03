@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import io
 import re
 import sys
 from pathlib import Path
@@ -96,6 +97,8 @@ ID_PATTERNS = {
     "approval_id": re.compile(r"^A\d{2,}$"),
 }
 PERIOD = re.compile(r"^(\d{4})(?:-Q([1-4])|-(0[1-9]|1[0-2]))?$")
+HOST = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
+DOMAIN_VALUE = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+){2,}$")  # e.g. dosm.gov.my, never gov.my
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 # framework/framework.md (section 5): each level-2 heading and the level-3 headings under it.
@@ -161,7 +164,7 @@ def read_table(root: Path, name: str, report: Report):
     except UnicodeDecodeError:
         report.fail("R01", rel, "file is not saved as UTF-8 (in Excel: Save As > CSV UTF-8)")
         return [], rel
-    reader = csv.reader(text.splitlines())
+    reader = csv.reader(io.StringIO(text, newline=""))
     header = next(reader, None)
     expected = TABLES[name]["columns"]
     if header is None:
@@ -203,6 +206,8 @@ def period_start(value: str):
     if not m:
         return None
     year = int(m.group(1))
+    if year < 1900:
+        return None
     if m.group(2):
         return dt.date(year, 3 * (int(m.group(2)) - 1) + 1, 1)
     if m.group(3):
@@ -220,10 +225,19 @@ def parse_date(value: str):
 
 
 def host_allowed(url: str, domains: set[str]) -> bool:
-    parsed = urlparse(url)
-    if parsed.scheme != "https" or not parsed.hostname or "@" in parsed.netloc:
+    # No backslashes, spaces or control characters: browsers read "\\" as "/".
+    if any(c == "\\" or c.isspace() or ord(c) < 32 for c in url):
         return False
-    host = parsed.hostname.lower().rstrip(".")
+    try:
+        parsed = urlparse(url)
+        host = parsed.hostname
+    except ValueError:
+        return False
+    if parsed.scheme != "https" or not host or "@" in parsed.netloc:
+        return False
+    host = host.lower().rstrip(".")
+    if not HOST.match(host):
+        return False
     return any(host == d or host.endswith("." + d) for d in domains)
 
 
@@ -248,6 +262,9 @@ def validate(root: Path, today: dt.date) -> Report:
         if lst not in LIST_NAMES:
             report.fail("R02", where, f"unknown list '{lst}'; allowed: {', '.join(LIST_NAMES)}")
             continue
+        if lst == "domain" and not DOMAIN_VALUE.match(val):
+            report.fail("R02", where, f"domain '{val}' should be a bare host name with at "
+                        "least three parts, e.g. dosm.gov.my (no https://, no /, not gov.my)")
         if ";" in val:
             report.fail("R02", where, f"value '{val}' must not contain ';'")
         if val in allowed[lst]:
@@ -410,7 +427,7 @@ def validate(root: Path, today: dt.date) -> Report:
         check_value(where, "subject", row["subject"], APPROVAL_SUBJECTS)
         check_date(where, "approved_on", row["approved_on"])
         if row["subject"] == "indicator_count" and row["value"]:
-            if row["value"].isdigit():
+            if re.fullmatch(r"[0-9]+", row["value"]):
                 approved_counts.add(int(row["value"]))
             else:
                 report.fail("R07", where, f"value '{row['value']}' must be a whole number "
@@ -465,7 +482,7 @@ def validate(root: Path, today: dt.date) -> Report:
         if row["gap_id"] in seen_gaps:
             report.fail("R15", where, f"gap_id {row['gap_id']} is used twice")
         seen_gaps.add(row["gap_id"])
-        if row["status"] and row["basis"]:
+        if row["status"] in statuses and row["basis"] and row["basis"].lower() not in PLACEHOLDERS:
             gaps_by_pq.setdefault(row["policy_question"], []).append(row)
         if row["lens"] and row["status"] in ("partial", "missing"):
             gap_lenses.add(row["lens"])  # "none found" does not excuse a lens (R10)

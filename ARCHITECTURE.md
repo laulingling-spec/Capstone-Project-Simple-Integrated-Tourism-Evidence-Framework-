@@ -212,7 +212,7 @@ The count check passes only if `value` equals the actual number of indicators, s
 3. **Three worked examples**, one per policy question. Each runs finding → key issue → policy implication and:
    - cites only indicators in `indicators.csv`, by ID;
    - shows each value with its source ID and period;
-   - carries a line `Data status: latest-period` or `Data status: illustrative`, so illustrative values are never mistaken for real ones.
+   - carries a line `Data status: latest-period` or `Data status: illustrative`, so illustrative values are never mistaken for real ones. The line starts with `Data status:` and stands on its own (no bold, bullet or quote marks), exactly once per example.
 
    An implication describes what the evidence means; it does not say what the Ministry should do.
 
