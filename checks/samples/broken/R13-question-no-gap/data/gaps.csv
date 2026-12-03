@@ -1,0 +1,3 @@
+gap_id,policy_question,lens,status,basis,related_source_id,found_in
+G01,PQ1,economic value,partial,SAMPLE basis,S01,T1
+G02,PQ2,supply and connectivity,missing,SAMPLE basis,,T2
