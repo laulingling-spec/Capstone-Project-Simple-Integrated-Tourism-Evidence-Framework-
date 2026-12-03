@@ -66,6 +66,8 @@ framework/
   framework.md          The framework (T3), including the three worked examples
 checks/
   validate.py           Checks the files against the rules in section 6
+  test_validate.py      Tests every rule both ways on the sample files
+  samples/              Test-only sample files marked SAMPLE (never real evidence; nothing else reads them)
 site/
   build.py              Builds the read-only web page into site/output/ (T4)
 mockups/                Static mockups of the 7 screens, placeholder data only
@@ -76,6 +78,16 @@ reviews/
 ## 4. Data model
 
 Each table has one row per item. IDs are short and stable (for example `S01`, `I01`, `G01`) so that tables can point at each other. Columns marked **DoD** are required by the brief's definition of done and must not be empty.
+
+**File format** (checked by `validate.py`, rule R01 onwards):
+- CSV, comma-separated, saved as UTF-8 (Excel's "CSV UTF-8" is fine; its byte-order mark is accepted). A value containing a comma goes in double quotes.
+- The header row holds exactly the columns below, in the same order. Blank lines are ignored; spaces around a value are ignored.
+- An empty cell, or one holding only a placeholder (`TBC`, `TBD`, `n/a`, `-`, `?`, `unknown` and the like), counts as empty.
+- IDs are a letter and at least two digits: `S01`, `I01`, `G01`, `A01`.
+- Columns that take several values (`lenses`, `policy_questions`) separate them with `;`, with no empty or repeated items.
+- Values must match `lists.csv` exactly, including capitals (`National and State`, `none found`).
+- A URL is `https://` and its host is an official domain or one of its subdomains (`data.tourism.gov.my` counts for `tourism.gov.my`; `dosm.gov.my.example.com` does not).
+- A period is "in the future" if it starts after today: in December 2026, `2026` and `2026-Q4` are allowed, `2027` is not.
 
 **Allowed values** (kept in `data/lists.csv`, so they can be changed without touching the script):
 - **Custodian:** DOSM, MOTAC, Tourism Malaysia. Other official government bodies (for example Bank Negara Malaysia or the Civil Aviation Authority of Malaysia) are added, with their official domain, when T1 first uses them. Non-official sources (industry bodies, companies, media, academic papers) stay out (open question 1, resolved).
@@ -159,6 +171,34 @@ The matrix on the web page (indicators down the side, PQ1–PQ3 across the top, 
 
 The T1 "gaps listed separately" list is the rows where `found_in` is T1. A policy question's gap status is its most serious gap row (missing, then partial, then none found), and its one-line basis is that row's basis. A gap is a record, never an estimate. If official evidence is missing, we write a gap row; we do not fill the hole with our own figures (brief, out of scope).
 
+### 4.6 `lists.csv` — Allowed values (T0; groups added in T2)
+
+All allowed values in one table, one row per value. It is the only data file with rows from T0; read-with group rows are added in T2. Changing it changes what the checks accept, for example which domains count as official, so every change to it is read by the owner in the pull request.
+
+| Column | Meaning | Required |
+|---|---|---|
+| list | Which list the value belongs to: `custodian`, `domain`, `lens`, `policy_question`, `coverage`, `frequency`, `gap_status` or `read_with_group` | ✓ |
+| value | The allowed value, exactly as it is written in the other tables | ✓ |
+| belongs_to | For a `domain`: its custodian. For a `lens`: `core` or `supporting`. For a `read_with_group`: its policy question. Empty for every other list. | as stated |
+| description | A plain description, e.g. a custodian's full name or a policy question's wording. For a `read_with_group`, its one-line purpose (required). | for groups |
+
+Example rows: `domain,dosm.gov.my,DOSM,Includes subdomains` · `lens,economic value,core,` · `read_with_group,PQ2-A,PQ2,demand vs accommodation supply`.
+Each (list, value) pair appears once, every custodian has at least one domain, and the checks read a group's policy question from `belongs_to`, never from its label. `found_in` (T1, T2, T3) and the approval subject (`indicator_count`) are fixed by this design, so they are in the script rather than the list.
+
+### 4.7 `approvals.csv` — Owner approvals (T2, only if needed)
+
+One row per owner approval that a check relies on. Today there is one kind: an indicator count outside 12–14 (brief, T2 definition of done).
+
+| Column | Meaning | Required |
+|---|---|---|
+| approval_id | Stable ID, e.g. `A01` | ✓ |
+| subject | What was approved. Allowed: `indicator_count` | ✓ |
+| value | The count or item approved, e.g. `15` | ✓ |
+| justification | The written justification the owner approved | ✓ |
+| approved_on | Date of the approval, `YYYY-MM-DD` | ✓ |
+
+The count check passes only if `value` equals the actual number of indicators, so an approval goes stale, and the check fails, if the count changes. The owner approves the row by merging the pull request that adds it; the row records what was approved and why.
+
 ## 5. The framework document (T3)
 
 `framework/framework.md` uses these exact headings, so it can be checked against the definition of done: `## Steps` (with `### Organise`, `### Connect`, `### Assess`, `### Interpret`), `## Tests` (with `### Trend test`, `### Mismatch test`, `### Evidence-gap test`) and `## Worked examples` (with `### PQ1 Value`, `### PQ2 Capacity`, `### PQ3 Geography`).
@@ -172,7 +212,7 @@ The T1 "gaps listed separately" list is the rows where `found_in` is T1. A polic
 3. **Three worked examples**, one per policy question. Each runs finding → key issue → policy implication and:
    - cites only indicators in `indicators.csv`, by ID;
    - shows each value with its source ID and period;
-   - carries a line `Data status: latest-period` or `Data status: illustrative`, so illustrative values are never mistaken for real ones.
+   - carries a line `Data status: latest-period` or `Data status: illustrative`, so illustrative values are never mistaken for real ones. The line starts with `Data status:` and stands on its own (no bold, bullet or quote marks), exactly once per example.
 
    An implication describes what the evidence means; it does not say what the Ministry should do.
 
@@ -195,6 +235,8 @@ The T1 "gaps listed separately" list is the rows where `found_in` is T1. A polic
 | Each policy question has at least one gap row with a status and a basis | T2 DoD |
 | `framework.md` has all required headings; each worked example cites only priority indicator IDs and has a `Data status` line | T3 DoD |
 | IDs are unique; every `related_source_id` exists; every excluded URL is on an official domain; no `latest_period` is in the future | Data model |
+
+**How the rules are numbered and when they apply.** `validate.py` numbers the rules R01–R17 and prints each one's state (pass, FAIL or not active yet). A rule about a table's rows applies once that table has rows. The indicator-count, lens-coverage, linkage and per-question gap rules (R09, R10, R11, R13) apply once `indicators.csv` has rows, so the indicator set and its linkages land in one pull request in T2. The framework rule (R14) applies once `framework/framework.md` exists. R01 (files and exact columns) and R02 (`lists.csv` well formed) always apply. A core lens is covered by a gap row only if that row's status is `partial` or `missing`. Every failure names the file, the row (as numbered in Excel, header = row 1) and the rule, and the script exits with an error so the pull request shows as failing. The merge is blocked once the owner makes the `validate` check required on `main`.
 
 Some things a script cannot judge: whether every release was checked, whether a definition is faithful to its source, whether a test rule really works on the data, whether worked-example values really are latest-period data when they say so, whether an implication strays into prescribing policy, or whether the right indicators were chosen. Those are covered by the independent review (section 8).
 

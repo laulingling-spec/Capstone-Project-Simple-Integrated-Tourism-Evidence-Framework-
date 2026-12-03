@@ -1,0 +1,5 @@
+source_id,title,custodian,measures,definition,frequency,geographic_coverage,latest_period,lenses,policy_questions,url,checked_on,notes
+S01,SAMPLE source one (test data only),DOSM,SAMPLE,SAMPLE definition,annual,National,2024,economic value,PQ1,https://evil.example\.dosm.gov.my/sample-1,2026-11-30,
+S02,SAMPLE source two (test data only),Tourism Malaysia,SAMPLE,SAMPLE definition,monthly,National and State,2026-09,demand and visitor profile;geography,PQ2;PQ3,https://data.tourism.gov.my/sample-2,2026-11-30,
+S03,SAMPLE source three (test data only),MOTAC,SAMPLE,SAMPLE definition,quarterly,State,2026-Q3,supply and connectivity;geography,PQ2;PQ3,https://www.motac.gov.my/sample-3,2026-11-30,
+S04,SAMPLE source four (test data only),DOSM,SAMPLE,"SAMPLE definition, with a comma",annual,National,2025,economic value;sustainability,PQ1,https://www.dosm.gov.my/sample-4,2026-11-30,

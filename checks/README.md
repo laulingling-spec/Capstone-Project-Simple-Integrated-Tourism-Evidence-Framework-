@@ -1,5 +1,23 @@
 # checks/
 
-Will hold `validate.py`, which checks the data and framework files against the rules in `ARCHITECTURE.md` section 6. It runs on every pull request, and a failure blocks the merge.
+`validate.py` checks the data and framework files against the rules in `ARCHITECTURE.md` section 6. It runs on every pull request (`.github/workflows/validate.yml`); a failure marks the pull request as failing.
 
-Empty for now. Added in T0, together with the empty data files and a GitHub workflow that runs it on every pull request.
+Run it yourself (Python 3.10 or later, nothing to install):
+
+```
+python checks/validate.py
+```
+
+It prints one line per problem, naming the file, the row (as numbered in Excel) and the rule, then the state of every rule R01–R17: pass, FAIL, or not active yet. Rules switch on as the tickets fill the tables (see ARCHITECTURE.md section 6).
+
+Test the checks themselves:
+
+```
+python -m unittest discover -s checks -v
+```
+
+- `samples/good/` is a complete, correct set that must pass with every rule active.
+- `samples/pass/` holds files laid over the good set that must still pass (e.g. 11 indicators with an owner approval).
+- `samples/broken/Rnn-…/` holds files laid over the good set that must fail rule Rnn and only that rule. Every rule has at least one.
+
+All sample rows are marked SAMPLE. They are test data only, not evidence, and nothing outside `checks/` reads them.

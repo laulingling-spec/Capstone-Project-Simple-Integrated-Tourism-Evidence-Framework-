@@ -12,4 +12,4 @@ The evidence tables, kept as plain CSV files that open in Excel. See `ARCHITECTU
 | `lists.csv` | Allowed values | All |
 | `approvals.csv` | Owner approvals the checks rely on | T2 |
 
-Empty for now. T0 creates every file with its column headers; T1–T3 fill them, each after its structure is agreed with the owner.
+T0 creates every file with its column headers only, except `lists.csv`, which holds the allowed values from the start (ARCHITECTURE.md section 4.6). T1–T3 fill the rest, each after its structure is agreed with the owner. Run `python checks/validate.py` after any change.

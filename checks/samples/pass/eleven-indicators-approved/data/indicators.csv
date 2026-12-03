@@ -1,0 +1,12 @@
+indicator_id,name,source_id,lens,unit,selection_reason
+I01,SAMPLE indicator 1,S01,economic value,RM million,SAMPLE reason
+I02,SAMPLE indicator 2,S01,economic value,% of GDP,SAMPLE reason
+I03,SAMPLE indicator 3,S04,economic value,RM million,SAMPLE reason
+I04,SAMPLE indicator 4,S04,sustainability,tonnes,SAMPLE reason
+I05,SAMPLE indicator 5,S02,demand and visitor profile,persons,SAMPLE reason
+I06,SAMPLE indicator 6,S02,demand and visitor profile,persons,SAMPLE reason
+I07,SAMPLE indicator 7,S02,geography,persons,SAMPLE reason
+I08,SAMPLE indicator 8,S03,supply and connectivity,rooms,SAMPLE reason
+I09,SAMPLE indicator 9,S03,supply and connectivity,%,SAMPLE reason
+I10,SAMPLE indicator 10,S03,geography,rooms,SAMPLE reason
+I11,SAMPLE indicator 11,S02,demand and visitor profile,nights,SAMPLE reason
