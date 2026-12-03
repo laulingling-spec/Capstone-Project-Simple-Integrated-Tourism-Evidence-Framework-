@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Framework</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8;color:#18212B;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;line-height:1.5}
+a{color:#0B5566}a:hover{color:#063845}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.top{background:#0F2A33;color:#fff}
+.topin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.brand{color:#fff;text-decoration:none;font-weight:600;font-size:16px;line-height:1.3}
+.brand:hover{color:#fff}
+.brand span{display:block;font-weight:400;font-size:12px;color:#B9C7CC}
+.nav{display:flex;flex-wrap:wrap;gap:2px}
+.nav a{color:#DCE6E9;text-decoration:none;padding:0 12px;border-radius:6px;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:#1C3F4A;color:#fff}
+.nav a.on{background:#fff;color:#0F2A33;font-weight:600}
+.mock{background:#FFF4DB;border-bottom:1px solid #E5B85C;color:#5C3B00;font-size:13px}
+.mock .wrap{padding-top:8px;padding-bottom:8px}
+h1{font-size:30px;line-height:1.2;margin:0}
+h2{font-size:20px;line-height:1.3;margin:0}
+h3{font-size:16px;line-height:1.3;margin:0}
+p{margin:0}
+.lede{color:#4A5563;max-width:780px;margin-top:8px;font-size:16px}
+.card{background:#fff;border:1px solid #D9DEE5;border-radius:10px;padding:20px;box-sizing:border-box}
+.box{overflow-x:auto;background:#fff;border:1px solid #D9DEE5;border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;background:#EEF1F4;padding:10px 12px;border-bottom:1px solid #D9DEE5;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #E6E9ED;vertical-align:top}
+.tag{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border-radius:999px;background:#E3F0F2;color:#0B4552;margin:0 4px 4px 0;white-space:nowrap;font-weight:500}
+.pq1{background:#DCEFF2;color:#0B4552}.pq2{background:#E1E7F6;color:#253C7E}.pq3{background:#ECE3F5;color:#55307F}
+.st-partial{background:#FBE3C2;color:#6E3A00}.st-missing{background:#8A3A10;color:#fff}.st-none{background:#E6E9ED;color:#333B45}
+.ph{color:#5C3B00;background:#FFF4DB;padding:0 4px;border-radius:4px;font-family:'IBM Plex Mono',monospace;font-size:13px}
+.muted{color:#4A5563}
+.small{font-size:13px}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4A5563}
+.foot{border-top:1px solid #D9DEE5;margin-top:48px;padding-top:20px;padding-bottom:32px;color:#4A5563;font-size:13px}
+.go{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<div>
+  <header class="top">
+    <div class="wrap topin">
+      <a class="brand" href="index.html">Tourism Evidence Framework<span>Ministry of Economy · Services Industry Division</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html">Overview</a>
+        <a href="evidencemap.html">Evidence map</a>
+        <a href="indicatorset.html">Indicator set</a>
+        <a href="linkagematrix.html">Linkage matrix</a>
+        <a class="on" aria-current="page" href="framework.html">Framework</a>
+        <a href="pq1.html">Policy questions</a>
+        <a href="gaps.html">Evidence gaps</a>
+      </nav>
+    </div>
+  </header>
+  <div class="mock" role="note"><div class="wrap"><strong>Mockup.</strong> Every entry, count, period and value here is an illustrative placeholder, not official statistics. Text in [brackets] stands for real content from the data files.</div></div>
+
+  <main class="wrap" style="padding-top: 36px; display: flex; flex-direction: column; gap: 36px">
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <p class="eyebrow">Output 3</p>
+      <h1>The Framework</h1>
+      <p class="lede">How the evidence is organised, connected, assessed and interpreted, so that each policy question ends in a finding, a key issue and a policy implication.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2>Four steps</h2>
+      <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+        <li class="card" style="display: flex; flex-direction: column; gap: 10px">
+          <p class="eyebrow">Step 1</p>
+          <h3 style="font-size: 18px">Organise</h3>
+          <p class="small"><strong>Inputs:</strong> official tourism releases from DOSM, MOTAC and Tourism Malaysia.</p>
+          <p class="small"><strong>What it does:</strong> records each source's custodian, definition, frequency and coverage, and selects the priority indicators.</p>
+          <p class="small"><strong>Produces:</strong> the Evidence Map and the Priority Indicator Set.</p>
+          <a class="go small" href="evidencemap.html">Evidence map</a>
+        </li>
+        <li class="card" style="display: flex; flex-direction: column; gap: 10px">
+          <p class="eyebrow">Step 2</p>
+          <h3 style="font-size: 18px">Connect</h3>
+          <p class="small"><strong>Inputs:</strong> the Priority Indicator Set.</p>
+          <p class="small"><strong>What it does:</strong> groups compatible indicators into read-with groups for each policy question.</p>
+          <p class="small"><strong>Produces:</strong> the Linkage Matrix.</p>
+          <a class="go small" href="linkagematrix.html">Linkage matrix</a>
+        </li>
+        <li class="card" style="display: flex; flex-direction: column; gap: 10px">
+          <p class="eyebrow">Step 3</p>
+          <h3 style="font-size: 18px">Assess</h3>
+          <p class="small"><strong>Inputs:</strong> the read-with groups and their latest values.</p>
+          <p class="small"><strong>What it does:</strong> applies the trend, mismatch and evidence-gap tests below.</p>
+          <p class="small"><strong>Produces:</strong> a test result for each group and a gap status for each question.</p>
+          <a class="go small" href="#tests">The three tests</a>
+        </li>
+        <li class="card" style="display: flex; flex-direction: column; gap: 10px">
+          <p class="eyebrow">Step 4</p>
+          <h3 style="font-size: 18px">Interpret</h3>
+          <p class="small"><strong>Inputs:</strong> the test results.</p>
+          <p class="small"><strong>What it does:</strong> states what the evidence shows for each question.</p>
+          <p class="small"><strong>Produces:</strong> a finding, a key issue and a policy implication.</p>
+          <a class="go small" href="#examples">Worked examples</a>
+        </li>
+      </ol>
+    </section>
+
+    <section id="tests" style="display: flex; flex-direction: column; gap: 16px">
+      <h2>Three tests</h2>
+      <p class="small muted">Each test is a rule that can be applied to the priority indicators. The exact rules are agreed in ticket T3; brackets mark what is still to be set.</p>
+      <div class="box">
+        <table>
+          <thead><tr><th scope="col">Test</th><th scope="col">Which indicators go in</th><th scope="col">What is compared</th><th scope="col">What the result means</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" style="background: #fff">Trend test</th><td class="small">One priority indicator with at least <span class="ph">[n]</span> periods</td><td class="small"><span class="ph">[Latest period against the same period a year earlier]</span></td><td class="small"><span class="ph">[Rising, flat or falling, with the threshold agreed in T3]</span></td></tr>
+            <tr><th scope="row" style="background: #fff">Mismatch test</th><td class="small">Two indicators in the same read-with group</td><td class="small"><span class="ph">[Growth of one against growth of the other, same period and coverage; monthly series as annual totals]</span></td><td class="small"><span class="ph">[Aligned, or a potential mismatch to look into]</span></td></tr>
+            <tr><th scope="row" style="background: #fff">Evidence-gap test</th><td class="small">All indicators linked to one policy question</td><td class="small"><span class="ph">[Whether each core lens and needed coverage is present]</span></td><td class="small">Partial, missing or none found, with a one-line basis</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 16px">
+      <h2 id="examples">Worked examples</h2>
+      <p class="small muted">One per policy question, using only priority indicators. Each also appears on its policy question view.</p>
+      <div class="card" style="display: flex; flex-direction: column; gap: 14px; border-top: 4px solid #0B5566">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center"><h3 style="font-size: 18px">PQ1 Value: worked example</h3><span class="tag" style="background: #FFF4DB; color: #5C3B00; border: 1px solid #E5B85C">Data status: illustrative</span></div>
+          <p class="small muted">Tests applied: Trend test on I04 · Mismatch test on I01 with I04 · Evidence-gap test on all PQ1 indicators</p>
+          <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+            <li style="background: #F5F6F8; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><p class="eyebrow">1 · Finding</p><p class="small"><span class="ph">[What PQ1-A shows over the period, citing I01 and I04 with the values below]</span></p></li>
+            <li style="background: #F5F6F8; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><p class="eyebrow">2 · Key issue</p><p class="small"><span class="ph">[The key issue the finding raises, in one or two sentences]</span></p></li>
+            <li style="background: #F5F6F8; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><p class="eyebrow">3 · Policy implication</p><p class="small"><span class="ph">[What this means for understanding tourism value, without saying what the Ministry should do]</span></p></li>
+          </ol>
+          <div style="display: flex; flex-direction: column; gap: 4px"><p class="small" style="font-weight: 600">Values cited</p><ul class="small" style="margin: 0; padding-left: 20px"><li><span class="mono">I01</span> <span class="ph">[value]</span> · <span class="mono">S03</span> · <span class="ph">[YYYY]</span> · <a href="https://data.tourism.gov.my">official source</a></li><li><span class="mono">I04</span> <span class="ph">[value]</span> · <span class="mono">S01</span> · <span class="ph">[YYYY]</span> · <a href="https://www.dosm.gov.my">official source</a></li></ul></div>
+        </div>
+<div class="card" style="display: flex; flex-direction: column; gap: 14px; border-top: 4px solid #2F4B9A">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center"><h3 style="font-size: 18px">PQ2 Capacity: worked example</h3><span class="tag" style="background: #FFF4DB; color: #5C3B00; border: 1px solid #E5B85C">Data status: illustrative</span></div>
+          <p class="small muted">Tests applied: Trend test on I09 · Mismatch test on I01 with I08 · Evidence-gap test on all PQ2 indicators</p>
+          <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+            <li style="background: #F5F6F8; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><p class="eyebrow">1 · Finding</p><p class="small"><span class="ph">[What PQ2-A shows, citing I01, I08 and I09 with the values below]</span></p></li>
+            <li style="background: #F5F6F8; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><p class="eyebrow">2 · Key issue</p><p class="small"><span class="ph">[The key issue the finding raises]</span></p></li>
+            <li style="background: #F5F6F8; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><p class="eyebrow">3 · Policy implication</p><p class="small"><span class="ph">[What this means for understanding capacity, without prescribing policy]</span></p></li>
+          </ol>
+          <div style="display: flex; flex-direction: column; gap: 4px"><p class="small" style="font-weight: 600">Values cited</p><ul class="small" style="margin: 0; padding-left: 20px"><li><span class="mono">I01</span> <span class="ph">[value]</span> · <span class="mono">S03</span> · <span class="ph">[YYYY]</span> · <a href="https://data.tourism.gov.my">official source</a></li><li><span class="mono">I08</span> <span class="ph">[value]</span> · <span class="mono">S04</span> · <span class="ph">[YYYY]</span> · <a href="https://data.tourism.gov.my">official source</a></li><li><span class="mono">I09</span> <span class="ph">[value]</span> · <span class="mono">S04</span> · <span class="ph">[YYYY]</span> · <a href="https://data.tourism.gov.my">official source</a></li></ul></div>
+        </div>
+<div class="card" style="display: flex; flex-direction: column; gap: 14px; border-top: 4px solid #6B3FA0">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center"><h3 style="font-size: 18px">PQ3 Geography: worked example</h3><span class="tag" style="background: #FFF4DB; color: #5C3B00; border: 1px solid #E5B85C">Data status: illustrative</span></div>
+          <p class="small muted">Tests applied: Trend test on I11 · Mismatch test on I11 with I08 (annual totals) · Evidence-gap test on all PQ3 indicators</p>
+          <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+            <li style="background: #F5F6F8; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><p class="eyebrow">1 · Finding</p><p class="small"><span class="ph">[Which states hold the largest shares, citing I11 and I08 with the values below]</span></p></li>
+            <li style="background: #F5F6F8; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><p class="eyebrow">2 · Key issue</p><p class="small"><span class="ph">[The key issue the finding raises]</span></p></li>
+            <li style="background: #F5F6F8; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><p class="eyebrow">3 · Policy implication</p><p class="small"><span class="ph">[What this means for understanding concentration, without prescribing policy]</span></p></li>
+          </ol>
+          <div style="display: flex; flex-direction: column; gap: 4px"><p class="small" style="font-weight: 600">Values cited</p><ul class="small" style="margin: 0; padding-left: 20px"><li><span class="mono">I11</span> <span class="ph">[value]</span> · <span class="mono">S02</span> · <span class="ph">[YYYY]</span> · <a href="https://www.dosm.gov.my">official source</a></li><li><span class="mono">I08</span> <span class="ph">[value]</span> · <span class="mono">S04</span> · <span class="ph">[YYYY]</span> · <a href="https://data.tourism.gov.my">official source</a></li></ul></div>
+        </div>
+    </section>
+
+    <section class="card" style="background: #EEF1F4; display: flex; flex-direction: column; gap: 6px">
+      <h2 style="font-size: 16px">Scope</h2>
+      <p class="small">Official evidence only, at national and state level. Missing evidence is recorded as a gap, never estimated. No forecasting or modelling. A policy implication describes what the evidence means; it does not say what the Ministry should do.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Read-only page generated from data/*.csv and framework/framework.md · Mockup with placeholder data, not for circulation</footer>
+</div>
+</body>
+</html>
