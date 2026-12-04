@@ -115,9 +115,12 @@ EXAMPLE_MARKERS = ["Finding:", "Key issue:", "Policy implication:", "Tests appli
 # A value line (section 5): "- I01 | 323.0 | RM billion | S01 | 2025", optionally "| <state>".
 # It starts at the left margin with "- " (no indent, no other bullet) and uses the ASCII "|".
 VALUE_LINE = re.compile(r"^- (I[0-9]{2,})\s*\|(.*)$", re.ASCII)
-# Anything with an indicator-like ID and a pipe-like character must be a proper value line,
-# so a near miss (other bullet, lower case, indent, look-alike pipe) cannot skip the checks.
-LOOKS_LIKE_VALUE = re.compile(r"\bI\s*[0-9]+\b.*[|\uff5c\u2502\u00a6\u2223]", re.IGNORECASE)
+# A line that starts (after any indent, bullet or table bar) with an indicator-like ID and holds
+# a pipe-like character must be a proper value line, so a near miss (other bullet, lower case,
+# indent, table row, look-alike pipe or digits) cannot skip the checks. Prose that does not
+# start with an ID may use "|" freely.
+LOOKS_LIKE_VALUE = re.compile(r"^\s*(?:[-*+\u2022|\uff5c\u2502]\s*)?I\d+\b.*[|\uff5c\u2502\u00a6\u2223]",
+                              re.IGNORECASE)
 NUMBER = re.compile(r"^-?[0-9]+(\.[0-9]+)?$", re.ASCII)
 # Value-line periods: as PERIOD, plus a half year (YYYY-H1, YYYY-H2) for cumulative figures.
 VALUE_PERIOD = re.compile(r"^(\d{4})-H([12])$")

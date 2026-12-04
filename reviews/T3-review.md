@@ -72,3 +72,14 @@ Reviewed by Sonnet, given the diff against `main`, the brief, TICKETS.md, ARCHIT
 | 9 | Note | `\d` accepted non-ASCII digits. | **Fixed.** Numbers and IDs use ASCII digits only; broken sample added. |
 | 10 | Note | The review table's sample count was out of date. | **Fixed.** Ticket-review row 5 now gives the count. |
 | 11 | Note | No scope creep. | No change needed. |
+
+#### Re-review of the part 1 fixes
+
+The same reviewer re-ran its probes on the fix commit: findings 1–11 resolved, 9 partly. Three new items:
+
+| # | Finding | Resolution |
+|---|---|---|
+| N1 | A near miss with non-ASCII digits in the ID (`- I٠1 \| …`) was not caught. | **Fixed.** The near-miss test accepts any digits in the ID, so the line fails. |
+| N2 | Legitimate prose with a pipe near an ID (`Finding: I05 \| rose`) failed as a near miss. | **Fixed.** Only a line that starts with an indicator ID (after any indent, bullet or table bar) and holds a pipe must be a value line; prose may use `\|`. A Markdown table row of values fails, so values never bypass the checks; stated in section 5, with a broken sample. |
+| N3 | Every indicator named in an example needs a value line, which is strict for prose. | **Answered.** Intended: an example names only indicators it shows a value for. Part 2 follows it. |
+
