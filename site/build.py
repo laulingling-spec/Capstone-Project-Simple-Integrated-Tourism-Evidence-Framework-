@@ -210,6 +210,14 @@ def parse_framework(text: str) -> dict:
             current = doc["sections"][h2]["subs"].setdefault(m.group(2), [])
             continue
         current.append(line)
+    for h2, sec in doc["sections"].items():  # nothing in framework.md may go unshown
+        if h2 not in V.FRAMEWORK_HEADINGS:
+            raise BuildError(f"framework/framework.md has a '## {h2}' section the page does not show; "
+                             f"the sections are {', '.join(V.FRAMEWORK_HEADINGS)}")
+        for h3 in sec["subs"]:
+            if h3 not in V.FRAMEWORK_HEADINGS[h2]:
+                raise BuildError(f"framework/framework.md has '### {h3}' under '## {h2}', which the page "
+                                 f"does not show; expected {', '.join(V.FRAMEWORK_HEADINGS[h2])}")
     return doc
 
 
@@ -359,6 +367,8 @@ th{text-align:left;font-weight:600;background:#EEF1F4;padding:10px 12px;border-b
 td{padding:10px 12px;border-bottom:1px solid #E6E9ED;vertical-align:top}
 tbody th{background:#fff;font-weight:500;white-space:normal}
 .tag{display:inline-block;font-size:12px;line-height:18px;padding:1px 8px;border-radius:999px;background:#E3F0F2;color:#0B4552;margin:0 4px 4px 0;white-space:nowrap;font-weight:500}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tag.long{white-space:normal}
 td.mono{white-space:nowrap}
 #sources td{min-width:90px}#sources td:nth-child(2){min-width:170px}#sources td:nth-child(4){min-width:260px}#sources td:first-child{min-width:0}
@@ -498,7 +508,8 @@ def example_card(d: Data, pq: str) -> str:
                 'Every value in this example, in the table and in the text, is illustrative and has no source link.</p>')
     else:
         note = ('<p class="small muted">Figures quoted in the text of this example come from the sources '
-                'listed in this table, for the periods shown.</p>')
+                'listed in this table. Comparison periods and growth rates quoted in the text are the '
+                'custodian\'s own, as printed in the same release.</p>')
     notes = "".join(f'<p class="small">{inline(p)}</p>' for p in ex["notes"])
     values = table(["Indicator", "Value", "Unit", "Coverage", "Period", "Source"], rows)
     return f"""<article class="card example" id="example-{e(pq.lower())}" data-status="{e(ex['status'])}" style="border-top:4px solid {colour}">
@@ -638,7 +649,7 @@ def evidence_map(d: Data, today: dt.date) -> str:
     body = f"""{heading('Output 1 · Organise', 'Evidence Map', 'What official tourism evidence exists, who holds it and what it measures, with its definition, frequency, coverage and latest period.')}
 {form}
 <section><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline"><h2>Sources</h2>
-<p class="small muted">Showing <span id="shown">{n}</span> of {n} · open "Definition and notes" in a row for the full definition, notes, indicators and gaps</p></div>
+<p class="small muted" aria-live="polite">Showing <span id="shown">{n}</span> of {n} · open "Definition and notes" in a row for the full definition, notes, indicators and gaps</p></div>
 {sources}</section>
 <section id="excluded"><h2>Series checked and left out</h2>
 <p class="small muted">Latest check of each custodian's releases: {' · '.join(latest) or NOT_YET}</p>
@@ -722,7 +733,7 @@ def linkage_matrix(d: Data, today: dt.date) -> str:
             groups = [r["read_with_group"] for r in d.linkages
                       if r["indicator_id"] == i["indicator_id"] and r["policy_question"] == p]
             cells.append(f'<td>{"".join(tag(g, p.lower() + " long") for g in groups)}</td>' if groups
-                         else '<td class="muted" aria-label="Not linked">·</td>')
+                         else '<td class="muted"><span aria-hidden="true">·</span><span class="sr-only">Not linked</span></td>')
         rows.append(f'<tr><th scope="row">{indicator_ref(d, i["indicator_id"])}</th>'
                     f'<td class="small">{e(cap(i["lens"]))}</td>{"".join(cells)}</tr>')
     ths = "".join(f'<th scope="col">{h}</th>' for h in head)
@@ -750,7 +761,7 @@ def linkage_matrix(d: Data, today: dt.date) -> str:
 def framework_page(d: Data, today: dt.date) -> str:
     fw = d.framework
     sec = fw["sections"]
-    pre = [line for line in fw["preamble"] if line.strip()]
+    pre = ([f"**{fw['title']}**"] if fw.get("title") else []) + [line for line in fw["preamble"] if line.strip()]
     preamble = "".join(f"<p>{inline(line.strip())}</p>" for line in pre)  # each line as written
     steps = sec.get("Steps", {"intro": [], "subs": {}})
     step_cards = []
@@ -909,9 +920,18 @@ def write_output(pages: dict[str, str], out: Path) -> None:
         for name, text in pages.items():
             (tmp / name).write_text(text, encoding="utf-8")
         (tmp / MARKER_FILE).write_text("Built by site/build.py; safe to delete.\n", encoding="utf-8")
-        if out.exists():
-            shutil.rmtree(out)
-        tmp.rename(out)
+        old = None
+        if out.exists():  # move the old output aside, swap the new one in, then delete the old
+            old = out.with_name(f".old-{out.name}-{tmp.name}")
+            out.rename(old)
+        try:
+            tmp.rename(out)
+        except BaseException:
+            if old is not None:
+                old.rename(out)
+            raise
+        if old is not None:
+            shutil.rmtree(old, ignore_errors=True)
     except BaseException:
         shutil.rmtree(tmp, ignore_errors=True)
         raise

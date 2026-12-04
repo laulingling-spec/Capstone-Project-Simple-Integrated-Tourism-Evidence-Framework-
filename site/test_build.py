@@ -136,6 +136,21 @@ class TestRealFiles(unittest.TestCase):
             self.assertIn(f'<option value="{lens}">', page)
         self.assertIn('<form id="filters" class="card filters" aria-label="Filter sources" hidden>', page)
 
+    def test_filter_form_hidden_without_script(self):
+        page = self.pages["evidencemap.html"]
+        self.assertIn("[hidden]{display:none!important}", page)  # beats .filters{display:flex}
+        self.assertIn("form.hidden = false;", page)
+
+    def test_filter_attributes_match_the_csv(self):
+        page = self.pages["evidencemap.html"]
+        for s in self.data.sources:
+            with self.subTest(s["source_id"]):
+                row = re.search(rf'<tr id="{s["source_id"]}"([^>]*)>', page).group(1)
+                self.assertIn(f'data-custodian="{build.e(s["custodian"])}"', row)
+                self.assertIn(f'data-lenses="{build.e(";".join(build.V.split_multi(s["lenses"])))}"', row)
+                self.assertIn(f'data-pqs="{build.e(";".join(build.V.split_multi(s["policy_questions"])))}"', row)
+                self.assertIn(build.e(s["title"].lower()), row)
+
     def test_geography_lens_notice(self):
         self.assertIn("Geography · 0, none selected, none recorded", self.pages["indicatorset.html"])
 
@@ -195,6 +210,25 @@ class TestSampleSet(unittest.TestCase):
 
 
 class TestStops(unittest.TestCase):
+    def test_unknown_data_status_stops(self):
+        with self.assertRaises(build.BuildError):
+            build.parse_example(["Data status: estimated", "- I01 | 1 | RM | S01 | 2025"])
+
+    def test_unshown_framework_section_stops(self):
+        with self.assertRaises(build.BuildError):
+            build.parse_framework("# T\n## Steps\n### Organise\nx\n## Annex\ntext\n")
+        with self.assertRaises(build.BuildError):
+            build.parse_framework("# T\n## Worked examples\n### PQ4 Jobs\ntext\n")
+
+    def test_rebuild_replaces_output_and_leaves_no_temporary_folders(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "output"
+            build.build(GOOD, out, SAMPLE_TODAY)
+            (out / "stale.html").write_text("old", encoding="utf-8")
+            build.build(GOOD, out, SAMPLE_TODAY)
+            self.assertFalse((out / "stale.html").exists())
+            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), ["output"])
+
     def assert_stops(self, mutate, wanted):
         with tempfile.TemporaryDirectory() as tmp:
             root = copy_set(GOOD, tmp)
