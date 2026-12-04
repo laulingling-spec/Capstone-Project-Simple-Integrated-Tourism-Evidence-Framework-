@@ -36,3 +36,23 @@ Read cold before the build by Sonnet. Two blocking, twelve should-fix and four n
 | 16 | Note | Several definitions are descriptions, not the custodian's wording; T2 must not claim definitional compatibility for them. | **Fixed (working rule).** Folded into rule 6: no claim of shared definitions where the T1 notes say the custodian gives none. |
 | 17 | Note | A source with several lenses lets the builder pick a lens that makes a core lens look covered. | **Fixed (working rule).** Each indicator's lens is the one its measure directly answers, stated in `selection_reason` where the source has several. Core-lens coverage is checked by hand (rule 3). |
 | 18 | Note | "None found" never excuses a lens, consistent with section 6; the `## Ticket review` heading was missing. | No change needed beyond adding this section. |
+
+## Draft review
+
+Reviewed after the build by Sonnet, given the diff against `main`, the brief, TICKETS.md, ARCHITECTURE.md, the T1 review and the working rules above. `validate.py` passed. Every Done-when item and working rule was checked by hand: 13 indicators from 8 source rows; each core lens has actual indicators (demand: I06, I07, I10; economic value: I01–I05, I12, I13; supply and connectivity: I08, I09, I11); each policy question has six indicators; every linkage's PQ is among its source's tags; at most three indicators per source row; six groups of three, each listed and used; G07–G09 match the most serious existing row and cite G-IDs; nothing derived, estimated, forecast or below state level. No blocking, seven should-fix and six notes. All resolved below.
+
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| 1 | Should fix | `PQ1-tourism value added` claimed "one set of DOSM concepts", though DOSM gives no formal definitions (G04). | **Fixed.** Now "same account (S01)" and says DOSM gives no formal definition (G04). |
+| 2 | Should fix | `PQ1-visitor spending` called all three "national", but I05 is resident spending by state and I04 and I13 are inbound. | **Fixed.** `why_together` names who spends and the coverage of each. |
+| 3 | Should fix | I05 was called a "household survey", which `sources.csv` does not say. | **Fixed.** Now "Domestic Tourism Survey S05". |
+| 4 | Should fix | I11 was described as "all air passengers" and "quarterly", but it is international traffic and S14 is ad hoc. | **Fixed.** Now "all international passengers at licensed aerodromes" and "ad hoc issues, latest 2026-Q1". |
+| 5 | Should fix | I12 sized registered homestays as "a small part of accommodation", a fact not in the Evidence Map. | **Fixed.** Now "registered homestay programme only, not total accommodation or capacity". |
+| 6 | Should fix | Multi-lens sources did not say which lens each measure answers (working rule 17). | **Fixed.** I03, I05, I06, I08, I09, I10 and I12 now name their lens; I08 as utilisation of room stock. |
+| 7 | Should fix | I10 "Hotel guests (domestic and international)" may be a combined measure (working rule 4). | **Answered, open item flagged to the owner.** The S11 infographic could not be opened from this session on 4 Dec 2026 (the host did not resolve), so whether a total is printed could not be confirmed. I10 keeps the T1 wording and its reason says the printed form is confirmed before any figure is quoted (T3). If only separate figures are printed, I10 is split or one is chosen then. |
+| 8 | Note | I08's reason overclaimed AOR as "the direct test" of capacity keeping pace with demand. | **Fixed.** Now "how much of the available hotel room supply is taken up", with the cumulative Jan–Jun 2026 period. |
+| 9 | Note | `unit` gives "RM" with no scale. | **Answered.** `sources.csv` records no scale and the column is optional; the printed scale is added when T3 first quotes a value. |
+| 10 | Note | Names follow the T1 `measures` wording, not a re-read custodian label. | **Answered.** Accepted for the draft; names are checked against the releases when T3 or T4 quotes figures. |
+| 11 | Note | The PQ2 flows group called all three "national" and mixed populations without saying so. | **Fixed.** `why_together` names each population, coverage and period. |
+| 12 | Note | S01's internal tourism expenditure was not picked, and the choice was not recorded. | **Fixed.** I02's reason now says why. |
+| 13 | Note | G09 restated the T1 gaps and repeated "Partial:". | **Fixed.** G07 and G09 now start "Set by G…" and keep one line. |
