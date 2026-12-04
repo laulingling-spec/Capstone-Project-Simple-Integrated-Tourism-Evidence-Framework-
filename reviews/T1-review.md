@@ -111,7 +111,7 @@ Run on 4 December 2026, after PR #5 merged, at the owner's request. Reviewer: So
 | P2 | Should fix | S10 notes carried a statistic (2024 foreign visitor expenditure), beyond the section 4.1 metadata. | **Fixed.** Figure removed; the note keeps only the difference in basis from S01. |
 | P3 | Should fix | S14 passenger traffic is reported by aerodrome operators, including Malaysia Airports (a company), while a Malaysia Airports table was excluded. | **Fixed (owner decision, 4 Dec 2026).** Kept: the report gives its source as "Aerodrome Operator Licence Holders, CAAM" and CAAM publishes the aggregate, so the owner treats it as official data. The excluded flights table credits Malaysia Airports itself as the source. Stated in S14's notes. |
 | P4 | Should fix | The release-pages table gave one date for all pages, not each page's date. | **Fixed.** A "Date checked" column added. |
-| P5 | Should fix | The Q3 2026 balance of payments page (S07) could not be opened in this review. | **Open, recheck at the start of T2.** Recorded in S07's notes; if Q3 2026 cannot be confirmed, `latest_period` falls back to Q2 2026, whose publication was read. |
+| P5 | Should fix | The Q3 2026 balance of payments page (S07) could not be opened in this review. | **Fixed at the T2 recheck.** Q3 2026 could not be confirmed, so `latest_period` fell back to 2026-Q2 (see "T2 start rechecks"). |
 | P6 | Nit | G06 came before G05 in `gaps.csv`. | **Fixed.** Rows in ID order. |
 | P7 | Nit | G02 (sustainability) is tagged PQ2; it could also serve PQ3. | **Answered.** The missing evidence (environmental pressure, carrying capacity) is about whether capacity keeps pace with demand, so PQ2. `gaps.csv` has no notes column; the rationale is recorded here. |
 | P8 | Nit | Draft review row 6 still read "Answered" though R1 and R4 superseded it. | **Fixed.** Row 6 now points to R1 and R4. |
@@ -124,3 +124,14 @@ Re-review of these fixes by the same reviewer: P1–P4 and P6–P8 resolved, P5 
 |---|---|---|
 | P11 | S14's note said the figures are "reported to CAAM", the builder's inference rather than the report's wording. | **Fixed.** The note quotes the report's source line and attributes the treatment to the owner's decision. |
 | P12 | S07 keeps `latest_period` 2026-Q3 although the page could not be reopened. | **Kept until T2.** The build opened the Q3 2026 page on 4 Dec 2026 (release pages table); only this review's fetch failed. T2 rechecks it and falls back to 2026-Q2 if it cannot be confirmed. |
+
+## T2 start rechecks
+
+Run on 4 December 2026 at the start of T2, as recorded above (R3, P5, P12).
+
+| Item | What was checked | Result |
+|---|---|---|
+| S07, balance of payments | The [Q3 2026 release page](https://www.dosm.gov.my/portal-main/release-content/quarterly-balance-of-payments-q32026) again failed to open. The [Q3 2026 GDP publication](https://www.dosm.gov.my/uploads/release-content/file_20261118091154.pdf) confirms Q3 2026 was released on 18 Nov 2026, but it shows only the current account totals, with no travel line. | **Fell back to 2026-Q2.** `latest_period` set to 2026-Q2 and the link set to the [Q2 2026 release page](https://www.dosm.gov.my/portal-main/release-content/quarterly-balance-of-payments-q22026), whose publication was read. Notes say why. |
+| Key Performance Indicators 2025 | The [report](https://data.tourism.gov.my/frontend/pdf/2025/publications/kpi/kpi_2025_new.pdf) was reopened. Pages 1–33 were read: international visitor arrivals to December 2025 only, the same series as S09, and no foreign visitor expenditure. Sections from page 34 (hotel supply by state, occupancy, hotel guests, homestay, flights, terminology) could not be read. | **Stays excluded as "could not be verified".** Reason and date updated. It holds no receipts newer than S10; whether it holds hotel supply newer than S12 (2023) is still unknown. |
+
+The owner approved making this fix and merging it on 4 December 2026.
