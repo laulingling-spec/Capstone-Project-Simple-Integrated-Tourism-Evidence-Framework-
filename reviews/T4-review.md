@@ -61,4 +61,8 @@ Reviewed by Sonnet against TICKETS.md T4, the brief's definition of done and sco
 | 9 | Note | An example heading not matching a policy question would show "Not yet available" silently. | **Fixed** by 7: an unknown `###` under Worked examples stops the build. |
 | 10 | Note | Build-added text is descriptive only. | No change. |
 
-Verdict after fixes: no finding left unresolved; ready for the owner.
+#### Re-review of the fixes
+
+The same reviewer re-checked the fix commit: findings 1–10 resolved, no new issue. It rebuilt the real files and the sample set, re-ran all tests and the checks, confirmed in a browser that the filter form is hidden without JavaScript (all 14 rows shown) and works with it, and checked the new note wording against `framework.md` (accurate for PQ1 and PQ2; generic but not wrong for PQ3, which quotes no rates).
+
+Verdict: ready for the owner. No finding is left unresolved.
