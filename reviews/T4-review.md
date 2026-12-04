@@ -5,7 +5,17 @@
 
 ## Agreed at the start of T4
 
-To be agreed with the owner before the build starts (decisions 1–9 below).
+Agreed by the owner on 4 December 2026, on the builder's recommendation, after the ticket review below.
+
+1. **Figures in the framework text:** each worked example shows its value lines as a table with the official source link and period. A note under the table says the figures in the example's text come from the sources listed in it. T3 is not reopened.
+2. **Evidence Map filters:** a small inline script, no libraries and no network calls, that only hides rows already on the page. Without the script every row shows and the filter form is hidden.
+3. **Overview counts:** counts of rows in the data files only, and the earliest `checked_on` in `sources.csv` ("every source last checked on or after"). No tourism totals, shares or averages anywhere.
+4. **Gap status:** most serious row (missing, then partial, then none found); on a tie, the latest `found_in`, then the highest gap ID. The other rows with the same status are listed beside it ("Also missing: G02").
+5. **Required files:** the seven `data/*.csv` files and `framework/framework.md`. If one is missing, or `checks/validate.py` fails, the build stops with a clear message and writes nothing. A table with a header and no rows shows "Not yet available".
+6. **Technology:** Python standard library only. Tests in `site/test_build.py`; CI runs them and the build.
+7. **How the owner sees the screens:** `site/output/` opened from disk (folder or zip), plus screenshots in the review. The Vercel mockups keep their placeholder data. No preview deployment and no CI upload of the built page.
+8. **Match the mockup:** the same sections, filters and columns; wording, group labels, counts and statuses come from the real files.
+9. **Geography lens:** shown as "0 · none selected, none recorded". No new data in T4.
 
 ## Ticket review
 

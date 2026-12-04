@@ -23,3 +23,7 @@ jobs:
         run: python -m unittest discover -s checks -v
       - name: Check the data and framework files
         run: python checks/validate.py
+      - name: Test the web page build
+        run: python -m unittest discover -s site -v
+      - name: Build the web page (not uploaded or published)
+        run: python site/build.py
