@@ -29,7 +29,43 @@ Read cold before the build. Three blocking, seven should-fix and two notes. All 
 
 ## Release pages checked
 
-To be completed during the build.
+All pages were opened on 4 December 2026. The cloud build environment could not reach `.gov.my` sites directly, so pages were read through a web-fetch tool; where a page or file could not be opened, that is stated. Result: S## = mapped in `sources.csv`; Excluded = row in `excluded.csv`; Index = page walked to find releases.
+
+| Custodian | Page checked | Result |
+|---|---|---|
+| DOSM | [National accounts release list](https://www.dosm.gov.my/portal-main/release-subthemes/national-accounts) | Index: Tourism Satellite Account, Regional TSA Sabah and Sarawak, other satellite accounts |
+| DOSM | [Tourism Satellite Account 2025](https://www.dosm.gov.my/portal-main/release-content/tourism-satellite-account-2025) | S01 |
+| DOSM | [TSA 2022 press statement](https://www.dosm.gov.my/site/downloadrelease?id=4e65dad2-8b83-11ed-96a6-1866daa77ef9&lang=English&admin_view=) | Excluded (superseded) |
+| DOSM | [Regional TSA Sabah 2025](https://www.dosm.gov.my/portal-main/release-content/regional-tourism-satellite-account-sabah-2025), [2023](https://www.dosm.gov.my/portal-main/release-content/regional-tourism-satellite-account-sabah-2023), [2022](https://www.dosm.gov.my/portal-main/release-content/regional-tourism-satellite-account-sabah) | S02 (2022 page used for definitions; its technical notes link returned an error) |
+| DOSM | [Regional TSA Sabah 2024](https://www.dosm.gov.my/portal-main/release-content/regional-tourism-satellite-account-sabah-2024) | Excluded (superseded; server error) |
+| DOSM | [Regional TSA Sarawak 2018](https://www.dosm.gov.my/portal-main/release-content/regional-tourism-satellite-account-sarawak-2018) | S03 |
+| DOSM | [Domestic Tourism Survey 2025](https://www.dosm.gov.my/portal-main/release-content/domestic-tourism-survey-2025) and [publication statement](https://www.dosm.gov.my/uploads/content-downloads/file_20260616121742.pdf) | S04 |
+| DOSM | [Domestic Tourism by State 2025](https://www.dosm.gov.my/uploads/release-content/file_20260915114144.pdf) | S05 |
+| DOSM | [DTS Q2 2026](https://www.dosm.gov.my/portal-main/release-content/malaysias-domestic-tourism-survey-q22026), [Q2 2026 media release](https://www.dosm.gov.my/uploads/release-content/file_20260923103501.pdf), [Q1 2026 infographic](https://www.dosm.gov.my/uploads/release-content/file_20260624102648.pdf) | S06 |
+| DOSM | [DTS Q2 2025 and annual 2024 by state](https://www.dosm.gov.my/portal-main/release-document-log?release_document_id=15977) | Excluded (superseded) |
+| DOSM | [Quarterly BOP Q3 2026](https://www.dosm.gov.my/portal-main/release-content/quarterly-balance-of-payments-q32026), [Q2 2026](https://www.dosm.gov.my/portal-main/release-content/quarterly-balance-of-payments-q22026) and [Q2 2026 publication](https://www.dosm.gov.my/uploads/release-content/file_20260814102125.pdf), [OpenDOSM BOP technical notes](https://open.dosm.gov.my/publications/technical-notes/bop-technotes) | S07 |
+| DOSM | [Economic Census 2023: Accommodation Services](https://www.dosm.gov.my/portal-main/release-content/economic-census-2023-accommodation-services-sector) | S08 |
+| Tourism Malaysia | [Malaysia Tourism Statistics portal](https://data.tourism.gov.my/) and [market page](https://data.tourism.gov.my/?page_id=437) | Index: arrivals dashboard, infographics, four publications |
+| Tourism Malaysia | [Visitor Arrival Performance Jan–Sep 2026](https://data.tourism.gov.my/frontend/pdf/2026/infographics/Infographic_Visitor_Performance_Jan-Sept_2026.pdf) and [Jan–Jun 2026](https://data.tourism.gov.my/frontend/pdf/2026/infographics/Infographic_Visitor_Arrival_Performance_Jan_Jun_2026_Full.pdf) | S09 |
+| Tourism Malaysia | [Statistics in Brief 2024](https://data.tourism.gov.my/frontend/pdf/New_Final_Malaysia%20Tourism%20Statistics%20in%20Brief%202024.pdf) | S10; flights table excluded (company source) |
+| Tourism Malaysia | [Paid Accommodation Survey Jan–Jun 2026](https://data.tourism.gov.my/frontend/pdf/2026/hotel_survey/paid_accommodation/infografik_hotel%20_q2_2026_(v5).pdf) and [Jan–Dec 2025](https://data.tourism.gov.my/frontend/pdf/Infographic_paid_accommodation_performance_jan-dec2025.pdf) | S11 |
+| Tourism Malaysia | [Hotel Supply Statistics 2023](https://data.tourism.gov.my/frontend/pdf/Malaysia-Hotel-2023-Supply-Statistics.pdf) | S12 |
+| Tourism Malaysia | [Key Performance Indicators 2025](https://data.tourism.gov.my/frontend/pdf/2025/publications/kpi/kpi_2025_new.pdf) | Excluded (compendium; later sections could not be read in full) |
+| Tourism Malaysia | [Tourists Profile 2024](https://data.tourism.gov.my/frontend/pdf/Malaysia_Tourist_Profile_2024%20v2.pdf) | Excluded (file returned an error) |
+| Tourism Malaysia | [Domestic & Outbound Travel Behaviour 2025](https://data.tourism.gov.my/frontend/pdf/Malaysian%20Domestic%20&%20Outbound%20Travel%20Behavior%202025.pdf) | Excluded (intentions survey) |
+| MOTAC | [Homestay statistics 2026 index](https://www.motac.gov.my/en/category/download/malaysian-homestay-experience-program/homestay-experience-program-report/statistics-2026/) and [June 2026 report](https://www.motac.gov.my/wp-content/uploads/2026/07/6.-Statistics-Report-as-of-June-2026.pdf) | S13 |
+| MOTAC | [Check index](https://www.motac.gov.my/en/check/) and [Registered Hotel](https://www.motac.gov.my/en/kategori-semakan-new/registered-hotel/) | Excluded (firm-level registers); the TOBTAB list page returned an error |
+| MOTAC | [Tourism Policy and International Affairs Division](https://motac.gov.my/en/bahagian-dan-unit/tourism-policy-and-international-affairs-division/) | Excluded (no statistics) |
+| CAAM | [Industry data](https://www.caam.gov.my/industry/industry-data/) | S15 |
+| CAAM | [Waypoint June 2026](https://www.caam.gov.my/wp-content/uploads/2026/06/26062026-CAAM-ECONOMICS-WAYPOINT-JUNE-2026.pdf) | S14 |
+| CAAM | [Air Transport Outlook 2026](https://www.caam.gov.my/wp-content/uploads/2026/01/20260129-CAAM-AIR-TRAFFIC-OUTLOOK-2026-FINAL.pdf) | Excluded (forecast) |
+| CAAM | [July 2025 news release](https://www.caam.gov.my/wp-content/uploads/2025/09/NR-Malaysias-Air-Travel-Nears-Full-Recovery-1.pdf), [February 2025 newsroom page](https://www.caam.gov.my/newsroom/mavcom-malaysias-aviation-recovery-holds-strong-with-8-7-million-passengers-in-february-2025/) | Excluded (irregular releases repeating S14) |
+| CAAM | [Economics e-services](https://www.caam.gov.my/e-services-forms/economics/) | Excluded (forms only) |
+| BNM | [Monthly Highlights & Statistics](https://www.bnm.gov.my/publications/mhs) | Excluded (no tourism series) |
+| BNM | [Quarterly Bulletin 2Q 2026](https://www.bnm.gov.my/documents/20124/22398807/qb26q2_en_book.pdf) | Excluded (duplicate of S07, cites DOSM) |
+| BNM | [data.bnm.gov.my](https://data.bnm.gov.my/) | Excluded (no tourism dataset) |
+
+Limits of this check: tourism content behind Tourism Malaysia's portal registration was not reviewed, because it is not public. Three files returned errors (listed above). Every custodian in `lists.csv` has at least one row in `sources.csv` or `excluded.csv`.
 
 ## Draft review
 
