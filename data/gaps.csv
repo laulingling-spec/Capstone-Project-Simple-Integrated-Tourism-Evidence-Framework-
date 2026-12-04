@@ -1,1 +1,7 @@
 gap_id,policy_question,lens,status,basis,related_source_id,found_in
+G01,PQ3,economic value,partial,"Tourism value added, inbound tourism expenditure and tourism employment by state are published only for Sabah (2025) and Sarawak (2018); no other state has an official tourism satellite account.",S02,T1
+G02,PQ2,sustainability,missing,No official tourism-specific sustainability series (for example environmental pressure or carrying capacity) was found in the releases of the five bodies checked; MOTAC's green hotel list is a register of premises only.,,T1
+G03,PQ3,supply and connectivity,partial,Air passenger traffic and seat capacity are published nationally (with airport and route detail) but not by state.,S14,T1
+G04,PQ1,economic value,partial,"DOSM publishes no technical notes with the Tourism Satellite Account 2025, and its TSA explainer defines visitors but not tourism value added or tourism employment.",S01,T1
+G06,PQ2,supply and connectivity,partial,"Air seat capacity, seat-kilometres and load factors are published by CAAM only from commercial databases (OAG Analyser, AirportIS), so they are not used; no official capacity series from administrative data was found.",S14,T1
+G05,PQ3,demand and visitor profile,partial,"International visitor arrivals are published nationally by country and point of entry, not by destination state; no state series was found in the releases checked, except visitor arrivals to Sabah (S02).",S09,T1
