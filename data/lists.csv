@@ -27,3 +27,9 @@ frequency,ad hoc,,
 gap_status,missing,,Most serious
 gap_status,partial,,
 gap_status,none found,,Least serious
+read_with_group,PQ1-tourism value added,PQ1,"Value added, its GDP share and jobs from one national account"
+read_with_group,PQ1-visitor spending,PQ1,"Inbound and domestic visitor spending, read side by side"
+read_with_group,PQ2-accommodation demand and supply,PQ2,Hotel rooms against the guests and occupancy that fill them
+read_with_group,PQ2-visitor flows and air connectivity,PQ2,Domestic and international demand against air traffic
+read_with_group,PQ3-state demand and value,PQ3,"Where domestic demand and income are concentrated, state by state"
+read_with_group,PQ3-state accommodation,PQ3,"Where hotel rooms, guests and occupancy are concentrated"
