@@ -110,6 +110,13 @@ FRAMEWORK_HEADINGS = {
 INDICATOR_REF = re.compile(r"\bI\d{2,}\b")
 DATA_STATUS = re.compile(r"^Data status:\s*(.*?)\s*$")
 DATA_STATUS_VALUES = {"latest-period", "illustrative"}
+# Fixed lines in each worked example (section 5): each once, on its own line, with text after it.
+EXAMPLE_MARKERS = ["Finding:", "Key issue:", "Policy implication:", "Tests applied:"]
+# A value line (section 5): "- I01 | 323.0 | RM billion | S01 | 2025", optionally "| <state>".
+VALUE_LINE = re.compile(r"^-\s+(I\d{2,})\s*\|(.*)$")
+NUMBER = re.compile(r"^-?\d+(\.\d+)?$")
+# Value-line periods: as PERIOD, plus a half year (YYYY-H1, YYYY-H2) for cumulative figures.
+VALUE_PERIOD = re.compile(r"^(\d{4})-H([12])$")
 
 # The rules, in the order of ARCHITECTURE.md section 6. (id, short name, active when)
 RULES = [
@@ -519,12 +526,50 @@ def validate(root: Path, today: dt.date) -> Report:
     fw = root / "framework" / "framework.md"
     if fw.exists():
         report.activate("R14")
-        check_framework(fw, set(indicators), report)
+        check_framework(fw, indicators, today, report)
 
     return report
 
 
-def check_framework(path: Path, indicator_ids: set[str], report: Report):
+def value_period_start(value: str):
+    """Start of a value-line period: a section 4 period, or a half year YYYY-Hn."""
+    m = VALUE_PERIOD.match(value)
+    if m:
+        year = int(m.group(1))
+        return dt.date(year, 1 if m.group(2) == "1" else 7, 1) if year >= 1900 else None
+    return period_start(value)
+
+
+def check_value_line(k: int, iid: str, rest: str, indicators: dict[str, dict],
+                     today: dt.date, report: Report):
+    """One value line: ID | value | unit | source_id | period [| state]."""
+    where = f"framework/framework.md line {k}"
+    fields = [f.strip() for f in rest.split("|")]
+    if len(fields) not in (4, 5) or any(not f for f in fields):
+        report.fail("R14", where, "a value line needs 'ID | value | unit | source_id | period', "
+                    "optionally '| state', with no empty field")
+        return
+    value, unit, source_id, period = fields[:4]
+    if not NUMBER.match(value):
+        report.fail("R14", where, f"value '{value}' must be a plain number (no commas or units)")
+    row = indicators.get(iid)
+    if row is None:
+        return  # reported once per example as a non-priority indicator
+    if source_id != row["source_id"]:
+        report.fail("R14", where, f"{iid} comes from {row['source_id']} in data/indicators.csv, "
+                    f"not {source_id}")
+    if unit != row["unit"]:
+        report.fail("R14", where, f"unit '{unit}' does not match {iid}'s unit in "
+                    f"data/indicators.csv ('{row['unit']}')")
+    start = value_period_start(period)
+    if start is None:
+        report.fail("R14", where, f"period '{period}' must be YYYY, YYYY-Qn, YYYY-Hn or YYYY-MM")
+    elif start > today:
+        report.fail("R14", where, f"period {period} is in the future")
+
+
+def check_framework(path: Path, indicators: dict[str, dict], today: dt.date, report: Report):
+    indicator_ids = set(indicators)
     rel = "framework/framework.md"
     lines = path.read_text(encoding="utf-8-sig").splitlines()
     headings = []  # (line_no, level, text)
@@ -568,11 +613,24 @@ def check_framework(path: Path, indicator_ids: set[str], report: Report):
         where = f"{rel} '### {text}' (line {i})"
         cited = set()
         statuses = []
+        markers = {m: [] for m in EXAMPLE_MARKERS}
         for k, line in enumerate(body, start=i + 1):
             cited.update(INDICATOR_REF.findall(line))
-            m = DATA_STATUS.match(line.strip())
+            stripped = line.strip()
+            m = DATA_STATUS.match(stripped)
             if m:
                 statuses.append((k, m.group(1)))
+            for marker in EXAMPLE_MARKERS:
+                if stripped.startswith(marker):
+                    markers[marker].append((k, stripped[len(marker):].strip()))
+            v = VALUE_LINE.match(stripped)
+            if v:
+                check_value_line(k, v.group(1), v.group(2), indicators, today, report)
+        for marker, hits in markers.items():
+            if len(hits) != 1:
+                report.fail("R14", where, f"needs exactly one '{marker}' line (found {len(hits)})")
+            elif not hits[0][1]:
+                report.fail("R14", f"{rel} line {hits[0][0]}", f"'{marker}' has no text after it")
         if not cited:
             report.fail("R14", where, "cites no priority indicator by ID")
         for iid in sorted(cited - indicator_ids):

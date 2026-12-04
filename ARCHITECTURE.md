@@ -211,8 +211,16 @@ The count check passes only if `value` equals the actual number of indicators, s
    The exact rules are agreed in T3, not here. T3 is not done if a rule cannot be applied to the actual priority indicators.
 3. **Three worked examples**, one per policy question. Each runs finding → key issue → policy implication and:
    - cites only indicators in `indicators.csv`, by ID;
-   - shows each value with its source ID and period;
-   - carries a line `Data status: latest-period` or `Data status: illustrative`, so illustrative values are never mistaken for real ones. The line starts with `Data status:` and stands on its own (no bold, bullet or quote marks), exactly once per example.
+   - shows each value on its own **value line** (agreed at the start of T3):
+
+     ```
+     - I01 | 323.0 | RM billion | S01 | 2025
+     - I05 | [value] | RM million | S05 | 2025 | Sabah
+     ```
+
+     The fields are indicator ID, value, unit, source ID and period, with an optional sixth field naming the state for a state value. The value is a plain number as the custodian prints it (no commas, no computed figures). The unit is exactly the indicator's `unit` in `indicators.csv`, including its scale (`RM billion`, not `RM`). The source ID is the indicator's own `source_id`. The period is written as in section 4 (`YYYY`, `YYYY-Qn`, `YYYY-MM`), or `YYYY-H1` / `YYYY-H2` for a half-year cumulative figure, and is not in the future. An indicator may have several value lines, one per period, for the trend test;
+   - carries a line `Data status: latest-period` or `Data status: illustrative`, so illustrative values are never mistaken for real ones. The line starts with `Data status:` and stands on its own (no bold, bullet or quote marks), exactly once per example. Real and illustrative values are never mixed in one example;
+   - has four fixed lines, each once, on its own line and with text after it: `Finding:`, `Key issue:`, `Policy implication:` and `Tests applied:`. The web page reads the example from these lines.
 
    An implication describes what the evidence means; it does not say what the Ministry should do.
 
@@ -233,12 +241,12 @@ The count check passes only if `value` equals the actual number of indicators, s
 | Every indicator appears in `linkages.csv` at least once, and every policy question has at least two distinct indicators | T2 DoD |
 | Every `read_with_group` is a listed group belonging to the same policy question | Data model |
 | Each policy question has at least one gap row with a status and a basis | T2 DoD |
-| `framework.md` has all required headings; each worked example cites only priority indicator IDs and has a `Data status` line | T3 DoD |
+| `framework.md` has all required headings; each worked example cites only priority indicator IDs, has one `Data status` line and one each of the `Finding:`, `Key issue:`, `Policy implication:` and `Tests applied:` lines, and every value line matches the section 5 format, its indicator's source ID and unit, with a valid period that is not in the future | T3 DoD |
 | IDs are unique; every `related_source_id` exists; every excluded URL is on an official domain; no `latest_period` is in the future | Data model |
 
 **How the rules are numbered and when they apply.** `validate.py` numbers the rules R01–R17 and prints each one's state (pass, FAIL or not active yet). A rule about a table's rows applies once that table has rows. The indicator-count, lens-coverage, linkage and per-question gap rules (R09, R10, R11, R13) apply once `indicators.csv` has rows, so the indicator set and its linkages land in one pull request in T2. The framework rule (R14) applies once `framework/framework.md` exists. R01 (files and exact columns) and R02 (`lists.csv` well formed) always apply. A core lens is covered by a gap row only if that row's status is `partial` or `missing`. Every failure names the file, the row (as numbered in Excel, header = row 1) and the rule, and the script exits with an error so the pull request shows as failing. The merge is blocked once the owner makes the `validate` check required on `main`.
 
-Some things a script cannot judge: whether every release was checked, whether a definition is faithful to its source, whether a test rule really works on the data, whether worked-example values really are latest-period data when they say so, whether an implication strays into prescribing policy, or whether the right indicators were chosen. Those are covered by the independent review (section 8).
+Some things a script cannot judge: whether every release was checked, whether a definition is faithful to its source, whether a test rule really works on the data, whether worked-example values really are the printed, latest-period figures when they say so, whether a test result is read correctly from the values, whether an implication strays into prescribing policy, or whether the right indicators were chosen. Those are covered by the independent review (section 8).
 
 ## 7. The read-only web page
 
