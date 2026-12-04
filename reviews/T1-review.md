@@ -45,6 +45,8 @@ All pages were opened on 4 December 2026. The cloud build environment could not 
 | DOSM | [DTS Q2 2025 and annual 2024 by state](https://www.dosm.gov.my/portal-main/release-document-log?release_document_id=15977) | Excluded (superseded) |
 | DOSM | [Quarterly BOP Q3 2026](https://www.dosm.gov.my/portal-main/release-content/quarterly-balance-of-payments-q32026), [Q2 2026](https://www.dosm.gov.my/portal-main/release-content/quarterly-balance-of-payments-q22026) and [Q2 2026 publication](https://www.dosm.gov.my/uploads/release-content/file_20260814102125.pdf), [OpenDOSM BOP technical notes](https://open.dosm.gov.my/publications/technical-notes/bop-technotes) | S07 |
 | DOSM | [Economic Census 2023: Accommodation Services](https://www.dosm.gov.my/portal-main/release-content/economic-census-2023-accommodation-services-sector) | S08 |
+| DOSM | Site searches for tourism, accommodation, services and environment releases: [Volume Index of Services Q2 2026](https://www.dosm.gov.my/portal-main/release-content/volume-index-of-services-Q22026), [Services Statistics Q2 2025](https://v2.dosm.gov.my/uploads/release-content/file_20250808103841.pdf), [Compendium of Environment Statistics](https://www.dosm.gov.my/portal-main/release-content/compendium-of-environment-statistics-malaysia-2024), [TSA explainer](https://www.dosm.gov.my/uploads/content-downloads/file_20221107035221.pdf) | Excluded (not tourism-specific, could not be opened, or concept note) |
+| MOTAC | Site searches for statistics and licensing: [Statistics 2026](https://www.motac.gov.my/en/category/statistics-2026/), [Statistics 2025](https://www.motac.gov.my/en/category/statistik-2025/), [October 2026 homestay report](https://www.motac.gov.my/wp-content/uploads/2026/12/10.-Statistics-Report-as-of-October-2026.pdf), [Tourism licensing statistics June 2020](https://www.motac.gov.my/en/muat-turun/statistik-bahagian-pelesenan-pelancongan-jun-2020/) | S13 (homestay pages are its only statistics categories); licensing page excluded |
 | Tourism Malaysia | [Malaysia Tourism Statistics portal](https://data.tourism.gov.my/) and [market page](https://data.tourism.gov.my/?page_id=437) | Index: arrivals dashboard, infographics, four publications |
 | Tourism Malaysia | [Visitor Arrival Performance Jan–Sep 2026](https://data.tourism.gov.my/frontend/pdf/2026/infographics/Infographic_Visitor_Performance_Jan-Sept_2026.pdf) and [Jan–Jun 2026](https://data.tourism.gov.my/frontend/pdf/2026/infographics/Infographic_Visitor_Arrival_Performance_Jan_Jun_2026_Full.pdf) | S09 |
 | Tourism Malaysia | [Statistics in Brief 2024](https://data.tourism.gov.my/frontend/pdf/New_Final_Malaysia%20Tourism%20Statistics%20in%20Brief%202024.pdf) | S10; flights table excluded (company source) |
@@ -65,8 +67,25 @@ All pages were opened on 4 December 2026. The cloud build environment could not 
 | BNM | [Quarterly Bulletin 2Q 2026](https://www.bnm.gov.my/documents/20124/22398807/qb26q2_en_book.pdf) | Excluded (duplicate of S07, cites DOSM) |
 | BNM | [data.bnm.gov.my](https://data.bnm.gov.my/) | Excluded (no tourism dataset) |
 
-Limits of this check: tourism content behind Tourism Malaysia's portal registration was not reviewed, because it is not public. Three files returned errors (listed above). Every custodian in `lists.csv` has at least one row in `sources.csv` or `excluded.csv`.
+Limits of this check: DOSM labour force and price index releases were not walked, because they are not tourism-specific; tourism employment comes from the TSA (S01). Tourism content behind Tourism Malaysia's portal registration was not reviewed, because it is not public. Five pages or files returned errors and are recorded in `excluded.csv` as "could not be verified". Every custodian in `lists.csv` has at least one row in `sources.csv` or `excluded.csv`.
 
 ## Draft review
 
-To be completed after the build.
+Reviewed after the build by a different model, given the raw diff, the brief, TICKETS.md, ARCHITECTURE.md and the working rules above. `validate.py` passed. Spot-checks of S01, S09, S11 and S13 against the live pages agreed with the draft. No blocking, eight should-fix and six notes. All resolved below.
+
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| 1 | Should fix | The log showed no site searches; DOSM services, labour and price pages and MOTAC statistics pages were not logged. | **Fixed.** DOSM and MOTAC searches run and logged above. Four DOSM and one MOTAC page added to `excluded.csv`. Labour force and price indices are stated as not walked (not tourism-specific). |
+| 2 | Should fix | G06 (hotel supply by state after 2023) rested on a reading limit, not a missing series. | **Fixed.** G06 removed. S12's latest period (2023) shows the age of the evidence. |
+| 3 | Should fix | The KPI 2025 report was excluded as a duplicate without being read in full. | **Fixed.** Reason changed to "could not be verified", noting it may hold figures newer than S10 and S12, to recheck in T2. |
+| 4 | Should fix | G05's claim that Sabah publishes visitor arrivals was not supported in the files. | **Fixed.** The Sabah 2025 release lists a "Visitor Arrivals to Sabah 2025" data table; S02's measures and notes now say so. |
+| 5 | Should fix | S13's latest period (October 2026) came from the index, but only the June report was opened. | **Fixed.** The October 2026 report was opened and confirmed; S13's notes cite it. |
+| 6 | Should fix | S14 and S15 rest on data from aerodrome operators, airlines and a commercial seat database (OAG), not only CAAM. | **Answered.** CAAM, an agreed official body, compiles and publishes these aggregates, as Tourism Malaysia does with Immigration data. Nothing credited to Malaysia Airports is mapped. The underlying sources are now in each row's notes and are flagged to the owner in the pull request. |
+| 7 | Should fix | Several definitions are descriptions or paraphrases, not the custodian's definition (S07, S08, S10, S11). | **Fixed.** Each row's notes now say where the custodian gives no definition and the entry is a description (rule 9). S11 quotes the sample rule and says the AOR formula is paraphrased. |
+| 8 | Should fix | Tagging inconsistent: S06 and S13 report spending or income but lacked the economic value lens and PQ1. | **Fixed.** Both now carry economic value and PQ1. |
+| 9 | Note | Demand series tagged PQ2 only; supply rows also carry demand lenses. | **Answered.** Intended under rule 5; T2 picks each indicator's single lens. |
+| 10 | Note | No gap for inbound expenditure and tourism employment by state. | **Fixed.** G01's basis now covers value added, inbound expenditure and employment by state. |
+| 11 | Note | G04 might be resolved by DOSM's linked publications. | **Answered.** DOSM's TSA explainer was checked: it defines visitors but not tourism value added or employment. G04 kept, with that basis. |
+| 12 | Note | The Sabah 2024 exclusion cited a server error but said "superseded". | **Fixed.** Reason now leads with "could not be verified". |
+| 13 | Note | `lists.csv` changes limited to CAAM and BNM; every custodian has a row. | No change needed. |
+| 14 | Note | Scope check clean: no forecasts, nothing below state level, no estimates, no prescription, no personal data; URLs on their own custodian's domains. | No change needed. |
