@@ -5,11 +5,22 @@
 
 ## Agreed at the start of T3
 
-To be filled in once the owner answers the decisions listed under the ticket review.
+Agreed by the owner on 4 December 2026, on the builder's recommendation (the ten decisions listed under the ticket review).
+
+1. **Arithmetic in tests:** direction only (up, flat or down) from two printed values of the same indicator. A rate is quoted only if the custodian prints it. No computed %, ratios, shares, averages or summed months. Test results are prose in `framework.md`, never stored as data.
+2. **Prior-period values:** only from the same release already in `sources.csv`. If none is printed, the test result is "not testable" and a T3 gap row is written.
+3. **Gap status:** a T3 gap is a normal row with its own ID and `found_in` = T3. A policy question's status is its most serious row and is only ever raised. G07–G09 stay unchanged unless T3 raises a status. G02 still sets PQ2's status (T1 decision P7).
+4. **Value line:** `- ID | value | unit with scale | source_id | period`, with an optional sixth field for the state. A period uses the existing grammar, plus `YYYY-Hn` for half-year cumulative figures. The scale is added to `unit` in `indicators.csv`. R14 checks the pattern, the ID, the source ID against the indicator's `source_id`, the unit, and that the period is valid and not in the future. ARCHITECTURE.md sections 5 and 6 are updated.
+5. **Real or illustrative:** each example uses real latest-period figures where every release it needs can be opened and read; otherwise the whole example is marked illustrative. Mixing is not allowed.
+6. **I10:** confirmed against S11 before it is quoted. If only separate domestic and international figures are printed, one is kept as I10 and renamed; no new indicator is added.
+7. **Examples:** PQ1 uses `PQ1-tourism value added` (I01, I03); PQ2 uses `PQ2-accommodation demand and supply` (I08, I09, I10); PQ3 uses `PQ3-state demand and value` (I05, I06), printed state values only.
+8. **Implications:** each example has `Finding:`, `Key issue:`, `Policy implication:` and `Tests applied:` lines, checked by R14. Directive wording (should, must, recommend and the like) is checked in the draft review, not by the script.
+9. **Files T3 may change:** `framework/framework.md`, `data/gaps.csv`, `data/indicators.csv` (unit scale, names, I10), `checks/validate.py`, `checks/test_validate.py`, `checks/samples/`, and ARCHITECTURE.md sections 5 and 6. TICKETS.md T3 "Data touched" is corrected to match.
+10. **Pull requests:** the builder pushes T3 work on its own branches; the owner reviews and merges.
 
 ## Ticket review
 
-Read cold before the build by Sonnet. Four blocking, eight should-fix and three notes. Resolutions are pending the owner's decisions below.
+Read cold before the build by Sonnet. Four blocking, eight should-fix and three notes. Each is resolved by the decisions agreed above; "Pending (decision n)" below now means "Fixed (working rule n)", and the draft review checks them.
 
 | # | Severity | Finding | Resolution |
 |---|---|---|---|

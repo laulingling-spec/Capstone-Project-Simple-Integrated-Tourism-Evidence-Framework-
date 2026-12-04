@@ -135,7 +135,7 @@ Scope rules from the brief apply to every ticket: official published evidence on
 
 **Out of scope:** new indicators; prescribing what the Ministry should do; forecasting or modelling.
 
-**Data touched:** writes `framework/framework.md` and `gaps.csv`. Reads all other data files.
+**Data touched:** writes `framework/framework.md` and `gaps.csv`; may correct `indicators.csv` (unit scale, names, I10); updates `checks/validate.py`, `checks/test_validate.py`, `checks/samples/` and ARCHITECTURE.md sections 5 and 6 for the value-line format. Reads all other data files.
 
 **Risk:** an implication drifting into prescribing policy, or an illustrative value read as real. The `Data status` line and the review cover both.
 
