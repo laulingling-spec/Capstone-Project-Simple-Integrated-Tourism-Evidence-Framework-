@@ -102,3 +102,18 @@ Reviewed by Sonnet, given the part 2 commit, the brief, TICKETS.md, ARCHITECTURE
 | 10 | Note | "Should" in the framework's opening line. | **Fixed.** "It never states an action for the Ministry." |
 | 11 | Note | "2024 levels are not printed" was checked only on the release overview. | **Fixed.** Now "not printed in the release overview". |
 | 12 | Note | The commit trailer names a model the reviewer did not expect. | **Answered.** The trailer names the model that built T3, as the session's attribution requires; the reviewer is a different model, as the process needs. |
+
+#### Re-review of the part 2 fixes
+
+The same reviewer re-checked the fix commit against the file and the releases: findings 1–11 resolved and 12 answered; checks and tests pass; no blocking or should-fix issue. Five new notes, all fixed:
+
+| # | Finding | Resolution |
+|---|---|---|
+| N1 | "A state's rank on tourists is not a guide to its rank on receipts" generalised from three-state lists. | **Fixed.** Now limited to the three-state lists DOSM prints. |
+| N2 | "Concentrated" and "overnight" are not DOSM's terms. | **Fixed.** Uses "highest number of domestic tourists" and "highest domestic tourism receipts". |
+| N3 | The PQ3 implication put the Sabah and Sarawak exception on international arrivals. | **Fixed.** Split to match G05 (arrivals, Sabah only), G03 (air traffic) and G01 (value added, Sabah and Sarawak). |
+| N4 | Two reading limits were the builder's reading, not printed. | **Fixed.** Each now quotes the custodian's own label. |
+| N5 | "Cannot show whether it persists" read as a forecast caveat. | **Fixed.** "Only one pair of half-year figures is printed." |
+
+Verdict: ready for the owner. No finding is left unresolved.
+
