@@ -83,3 +83,37 @@ The same reviewer re-ran its probes on the fix commit: findings 1–11 resolved,
 | N2 | Legitimate prose with a pipe near an ID (`Finding: I05 \| rose`) failed as a near miss. | **Fixed.** Only a line that starts with an indicator ID (after any indent, bullet or table bar) and holds a pipe must be a value line; prose may use `\|`. A Markdown table row of values fails, so values never bypass the checks; stated in section 5, with a broken sample. |
 | N3 | Every indicator named in an example needs a value line, which is strict for prose. | **Answered.** Intended: an example names only indicators it shows a value for. Part 2 follows it. |
 
+
+### Part 2: framework (pull request to follow)
+
+Reviewed by Sonnet, given the part 2 commit, the brief, TICKETS.md, ARCHITECTURE.md section 5, the working rules above and the text of the three releases the builder read on 4 December 2026 (S01 release page, S05 media statement, S11 infographic). `validate.py` passed with R14 active. Every figure was checked against the releases and matches: S01 323.0 RM billion, 3.7 million persons, 8.6 % (2024: 7.8 %), 3.5 % (2024: 4.6 %); S05 state ranks and values; S11 rooms 347,534 and 350,069, guests 48,697,497 and 47,762,984 (printed as "Overall"), AOR 54.1 and 51.2 %. The I10 rename and the unit scales match the releases. No blocking, seven should-fix and five notes. All resolved or answered below.
+
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| 1 | Should fix | "Faster" and "slower" in the PQ1 tests, finding and implication are the builder's comparisons of printed rates, not printed by DOSM. | **Fixed.** Results are "up"; the finding quotes each rate with its printed 2024 figure, with no comparison. |
+| 2 | Should fix | The PQ1 implication "tourism growth translated into greater economic value" was circular, as I01 is itself the value measure. | **Fixed.** Now states that tourism's economic value rose in value added and in jobs, and that it answers PQ1 only partially (G04, G01). |
+| 3 | Should fix | PQ3 key issue said value added is "not published by state", although Sabah and Sarawak are. | **Fixed.** "Not published for every state (G05, G01)." |
+| 4 | Should fix | The tests said "not testable" and "not applicable" results go to `gaps.csv`, and named I13, I11 and the visitor-spending group, yet no T3 rows were added. | **Fixed.** The rule now applies when a test is run in a worked example; the examples no longer name indicators as untestable. The evidence-gap text says every test in the three examples could be applied, so they add no new gap row. |
+| 5 | Should fix | The PQ3 "every state" statement is printed for visitor arrivals, tourist trips and receipts, not tourist arrivals as such. | **Fixed.** Quotes DOSM's wording and says the I06 trend rests on the tourist-trips statement. |
+| 6 | Should fix | "Receipts cover a wider group than overnight tourists" is not printed. | **Fixed.** Now: I06 counts tourists, I05 is DOSM's domestic tourism receipts, and the release does not say whether they share a base. |
+| 7 | Should fix | PQ2 implication "capacity running ahead of demand" read as an interpretation beyond the test, and cited G02, which is unrelated to hotel capacity. | **Fixed.** Restates the printed moves as a potential mismatch in hotels; G02 removed from that line. |
+| 8 | Note | Value lines use 2026-H1 while S11's `latest_period` is 2026-Q2. | **Answered.** The example says so; the `YYYY-Hn` convention is in ARCHITECTURE.md section 5. `sources.csv` is a T1 file and stays unchanged; T4 shows the value line's own period. |
+| 9 | Note | "Aligned" for value added against jobs, which are not a supply and demand pair. | **Fixed.** The mismatch test says such pairs are compared by direction only; the example says "aligned: same direction". |
+| 10 | Note | "Should" in the framework's opening line. | **Fixed.** "It never states an action for the Ministry." |
+| 11 | Note | "2024 levels are not printed" was checked only on the release overview. | **Fixed.** Now "not printed in the release overview". |
+| 12 | Note | The commit trailer names a model the reviewer did not expect. | **Answered.** The trailer names the model that built T3, as the session's attribution requires; the reviewer is a different model, as the process needs. |
+
+#### Re-review of the part 2 fixes
+
+The same reviewer re-checked the fix commit against the file and the releases: findings 1–11 resolved and 12 answered; checks and tests pass; no blocking or should-fix issue. Five new notes, all fixed:
+
+| # | Finding | Resolution |
+|---|---|---|
+| N1 | "A state's rank on tourists is not a guide to its rank on receipts" generalised from three-state lists. | **Fixed.** Now limited to the three-state lists DOSM prints. |
+| N2 | "Concentrated" and "overnight" are not DOSM's terms. | **Fixed.** Uses "highest number of domestic tourists" and "highest domestic tourism receipts". |
+| N3 | The PQ3 implication put the Sabah and Sarawak exception on international arrivals. | **Fixed.** Split to match G05 (arrivals, Sabah only), G03 (air traffic) and G01 (value added, Sabah and Sarawak). |
+| N4 | Two reading limits were the builder's reading, not printed. | **Fixed.** Each now quotes the custodian's own label. |
+| N5 | "Cannot show whether it persists" read as a forecast caveat. | **Fixed.** "Only one pair of half-year figures is printed." |
+
+Verdict: ready for the owner. No finding is left unresolved.
+
