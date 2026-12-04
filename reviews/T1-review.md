@@ -89,3 +89,13 @@ Reviewed after the build by a different model, given the raw diff, the brief, TI
 | 12 | Note | The Sabah 2024 exclusion cited a server error but said "superseded". | **Fixed.** Reason now leads with "could not be verified". |
 | 13 | Note | `lists.csv` changes limited to CAAM and BNM; every custodian has a row. | No change needed. |
 | 14 | Note | Scope check clean: no forecasts, nothing below state level, no estimates, no prescription, no personal data; URLs on their own custodian's domains. | No change needed. |
+
+### Re-review of the fixes
+
+The same reviewer re-checked the fix commit: 13 of 14 findings resolved in the files, and three new points.
+
+| # | Finding | Resolution |
+|---|---|---|
+| R1 | Finding 6 stays open: S14's seat capacity comes from OAG Analyser, a commercial database, while a Malaysia Airports table was excluded as a company source. | **Owner decision.** Put to the owner with the pull request: keep S14 as CAAM-published, keep it without seat capacity, or remove it. |
+| R2 | G05 claimed "only Sabah publishes visitor arrivals", a claim about all states. | **Fixed.** Now "no state series was found in the releases checked, except visitor arrivals to Sabah (S02)". |
+| R3 | The KPI 2025 report is a core Tourism Malaysia release left as "could not be verified". | **Owner decision.** Three attempts to read its later sections failed in this environment. Flagged to the owner: open the PDF once and confirm, or accept the row as it stands and recheck at the start of T2. |
