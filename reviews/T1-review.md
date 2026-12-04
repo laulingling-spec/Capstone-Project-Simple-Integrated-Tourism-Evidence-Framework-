@@ -1,0 +1,36 @@
+# Review: T1 Evidence Map
+
+**Reviewer:** a different model from the one that builds T1, given the ticket, the brief, ARCHITECTURE.md, `checks/validate.py` and (for the draft review) the diff and the files.
+**Date:** 4 December 2026
+
+## Agreed at the start of T1
+
+- **Structure:** `sources.csv`, `excluded.csv` and `gaps.csv` with the columns in ARCHITECTURE.md sections 4.1, 4.2 and 4.5, unchanged. Agreed by the owner on 4 December 2026.
+- **Additional official bodies:** Bank Negara Malaysia (`bnm.gov.my`) and the Civil Aviation Authority of Malaysia (`caam.gov.my`). Agreed by the owner on 4 December 2026. The Ministry of Transport was offered and not chosen. Malaysia Airports Holdings is a listed company and is not cited.
+
+## Ticket review
+
+Read cold before the build. Three blocking, seven should-fix and two notes. All resolved below. The resolutions are the working rules the builder follows; the draft review checks them.
+
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| 1 | Blocking | "One row per series" is undefined, so rows could be per release, per table or per measure, and T2 indicators could map to over-broad rows. | **Fixed (working rule).** One row per published series: one release line from one custodian, with one frequency and one coverage. A release with both an annual national-and-state edition and a quarterly national edition is two rows. A row's lenses and policy questions are only those its measures directly answer (finding 5), so a T2 indicator's lens check stays meaningful. Several T2 indicators may come from one row. |
+| 2 | Blocking | The additional bodies were not yet agreed or recorded, and the exact domains were not named. Some aviation figures come from Malaysia Airports (a company). | **Fixed.** Agreed by the owner on 4 December 2026 and recorded above, with domains `bnm.gov.my` and `caam.gov.my`. Each is added to `lists.csv` in the same change as its first row. Figures credited to Malaysia Airports or airlines are not mapped. |
+| 3 | Blocking | "Checked in full" has no procedure, the review log has no format, and the outcome overclaims. | **Fixed (working rule).** For each custodian the builder walks its statistics index pages (release lists, publication pages, data portal) and searches its site for tourism, accommodation, travel and aviation releases. The "Release pages checked" table below logs each page with its date and result (mapped as S##, excluded, or nothing relevant). The claim is "the releases checked", not "all evidence that exists". Only published items count; release-calendar entries for future releases are not mapped. |
+| 4 | Should fix | `latest_period` and `checked_on` could be filled from memory if a page cannot be opened. | **Fixed (working rule).** `checked_on` is set only on a day the page was opened and the period read from it. A series that cannot be opened and read goes to `excluded.csv` with "could not be verified on <date>", never into `sources.csv` from memory. |
+| 5 | Should fix | Lens and policy-question tags have no criteria; T1 gap rows on a core lens will later count toward R10 and R13. | **Fixed (working rule).** A lens or policy question is tagged only if a measure in the series directly answers it. On gaps: ARCHITECTURE.md section 4.5 already says gap rows from T1, T2 and T3 form one list, so a T1 gap counting in T2 is intended. T2 re-reads each one before relying on it. |
+| 6 | Should fix | The state-level boundary is unclear for mixed series (district, airport, single premises). | **Fixed (working rule).** A series published at national or state level is mapped with that coverage; any sub-state breakdown is noted and not used. A series published only below state level goes to `excluded.csv` ("below state level"). Registers of individual businesses are excluded as firm-level unless the custodian publishes counts by state. State totals are never derived from airport or district figures. |
+| 7 | Should fix | The same figure appears under several custodians (arrivals, receipts, balance of payments travel, accommodation). | **Fixed (working rule).** The custodian is the body whose official page is cited. Where a body republishes another's series, the primary publisher's series is mapped and the repeat goes to `excluded.csv` as "duplicate of S##". |
+| 8 | Should fix | Per-custodian pull requests risk clashing IDs; nothing checks that every listed custodian was actually covered. | **Fixed.** IDs are given in custodian order (DOSM, Tourism Malaysia, MOTAC, CAAM, BNM) on one branch. The work lands as one pull request with one commit per custodian, because this build has one working branch; each commit is small and reviewable on its own. The draft review confirms every custodian in `lists.csv` has at least one row in `sources.csv` or `excluded.csv`. "T1 merged" for T4 means this pull request. |
+| 9 | Should fix | Some series publish no definition; `latest_period` is ambiguous; multi-year cycles have no frequency value. | **Fixed (working rule).** The definition is quoted or closely paraphrased from the custodian's own release or technical notes, and `notes` names the page it came from if that is not the row's `url`. If the custodian gives no definition anywhere, the row uses the custodian's own description of what the series measures and says so in `notes`. `latest_period` is the reference period, not the release date. A series on a multi-year or irregular cycle is `ad hoc`, with the cycle in `notes`. |
+| 10 | Should fix | Domain check does not tie a URL to its custodian; state agencies and `data.gov.my` are undecided. | **Answered.** Only the five agreed bodies are mapped in T1; state agencies and `data.gov.my` are not added without the owner's approval. R05 stays domain-only (T0 review finding 8); the draft review confirms each row's URL is on its own custodian's domain. |
+| 11 | Note | Wording: "in full" for three custodians only; T1 excludes international organisations, which the brief does not mention. | **Answered.** The same procedure (finding 3) applies to all five bodies. Excluding international organisations follows the owner's decision of 3 December 2026 that only Malaysian official bodies count. |
+| 12 | Note | The proposed list is a start, not exhaustive; sustainability evidence is likely thin; the annual KPI report should be included only if public. | **Answered.** The index pages are walked (finding 3), not just the proposed list. Missing sustainability evidence is recorded as gap rows, not stretched from other series. Only publicly posted reports are mapped. |
+
+## Release pages checked
+
+To be completed during the build.
+
+## Draft review
+
+To be completed after the build.
