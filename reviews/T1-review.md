@@ -96,6 +96,6 @@ The same reviewer re-checked the fix commit: 13 of 14 findings resolved in the f
 
 | # | Finding | Resolution |
 |---|---|---|
-| R1 | Finding 6 stays open: S14's seat capacity comes from OAG Analyser, a commercial database, while a Malaysia Airports table was excluded as a company source. | **Owner decision.** Put to the owner with the pull request: keep S14 as CAAM-published, keep it without seat capacity, or remove it. |
+| R1 | Finding 6 stays open: S14's seat capacity comes from OAG Analyser, a commercial database, while a Malaysia Airports table was excluded as a company source. | **Fixed (owner decision, 4 Dec 2026).** S14 keeps passenger traffic only; seat capacity and load factor from OAG are not used and are recorded as gap G06. |
 | R2 | G05 claimed "only Sabah publishes visitor arrivals", a claim about all states. | **Fixed.** Now "no state series was found in the releases checked, except visitor arrivals to Sabah (S02)". |
-| R3 | The KPI 2025 report is a core Tourism Malaysia release left as "could not be verified". | **Owner decision.** Three attempts to read its later sections failed in this environment. Flagged to the owner: open the PDF once and confirm, or accept the row as it stands and recheck at the start of T2. |
+| R3 | The KPI 2025 report is a core Tourism Malaysia release left as "could not be verified". | **Answered (owner decision, 4 Dec 2026).** Three attempts to read its later sections failed in this environment. The owner accepted the row as "could not be verified"; it is rechecked at the start of T2. |
