@@ -130,7 +130,7 @@ Scope rules from the brief apply to every ticket: official published evidence on
 - `framework/framework.md` with the exact headings in ARCHITECTURE.md section 5.
 - The trend, mismatch and evidence-gap tests, each as a rule that can be applied to the priority indicators.
 - One worked example per policy question, using only priority indicators by ID, with each value's source ID and period and a `Data status` line.
-- A fixed line format for each value (for example `- I03 | 12.4 | RM billion | S07 | 2024`), agreed at the start of T3, added to ARCHITECTURE.md section 5, and checked by `validate.py`.
+- A fixed line format for each value (`- I01 | 323.0 | RM billion | S01 | 2025`, with an optional state field), agreed at the start of T3, added to ARCHITECTURE.md section 5, and checked by `validate.py`.
 - `data/gaps.csv`: rows with `found_in` = T3 for gaps found while applying the tests.
 
 **Out of scope:** new indicators; prescribing what the Ministry should do; forecasting or modelling.

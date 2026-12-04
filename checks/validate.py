@@ -107,9 +107,23 @@ FRAMEWORK_HEADINGS = {
     "Tests": ["Trend test", "Mismatch test", "Evidence-gap test"],
     "Worked examples": ["PQ1 Value", "PQ2 Capacity", "PQ3 Geography"],
 }
-INDICATOR_REF = re.compile(r"\bI\d{2,}\b")
+INDICATOR_REF = re.compile(r"\bI[0-9]{2,}\b", re.ASCII)
 DATA_STATUS = re.compile(r"^Data status:\s*(.*?)\s*$")
 DATA_STATUS_VALUES = {"latest-period", "illustrative"}
+# Fixed lines in each worked example (section 5): each once, on its own line, with text after it.
+EXAMPLE_MARKERS = ["Finding:", "Key issue:", "Policy implication:", "Tests applied:"]
+# A value line (section 5): "- I01 | 323.0 | RM billion | S01 | 2025", optionally "| <state>".
+# It starts at the left margin with "- " (no indent, no other bullet) and uses the ASCII "|".
+VALUE_LINE = re.compile(r"^- (I[0-9]{2,})\s*\|(.*)$", re.ASCII)
+# A line that starts (after any indent, bullet or table bar) with an indicator-like ID and holds
+# a pipe-like character must be a proper value line, so a near miss (other bullet, lower case,
+# indent, table row, look-alike pipe or digits) cannot skip the checks. Prose that does not
+# start with an ID may use "|" freely.
+LOOKS_LIKE_VALUE = re.compile(r"^\s*(?:[-*+\u2022|\uff5c\u2502]\s*)?I\d+\b.*[|\uff5c\u2502\u00a6\u2223]",
+                              re.IGNORECASE)
+NUMBER = re.compile(r"^-?[0-9]+(\.[0-9]+)?$", re.ASCII)
+# Value-line periods: as PERIOD, plus a half year (YYYY-H1, YYYY-H2) for cumulative figures.
+VALUE_PERIOD = re.compile(r"^(\d{4})-H([12])$")
 
 # The rules, in the order of ARCHITECTURE.md section 6. (id, short name, active when)
 RULES = [
@@ -519,12 +533,55 @@ def validate(root: Path, today: dt.date) -> Report:
     fw = root / "framework" / "framework.md"
     if fw.exists():
         report.activate("R14")
-        check_framework(fw, set(indicators), report)
+        check_framework(fw, indicators, today, report)
 
     return report
 
 
-def check_framework(path: Path, indicator_ids: set[str], report: Report):
+def value_period_start(value: str):
+    """Start of a value-line period: a section 4 period, or a half year YYYY-Hn."""
+    m = VALUE_PERIOD.match(value)
+    if m:
+        year = int(m.group(1))
+        return dt.date(year, 1 if m.group(2) == "1" else 7, 1) if year >= 1900 else None
+    return period_start(value)
+
+
+def check_value_line(k: int, iid: str, rest: str, indicators: dict[str, dict],
+                     today: dt.date, report: Report):
+    """One value line: ID | value | unit | source_id | period [| state]."""
+    where = f"framework/framework.md line {k}"
+    fields = [f.strip() for f in rest.split("|")]
+    if len(fields) not in (4, 5):
+        report.fail("R14", where, "a value line needs 'ID | value | unit | source_id | period', "
+                    f"optionally '| state' (found {len(fields) + 1} fields)")
+        return
+    names = ["value", "unit", "source_id", "period", "state"]
+    empty = [names[n] for n, f in enumerate(fields) if not f]
+    if empty:
+        report.fail("R14", where, f"value line has an empty field: {', '.join(empty)}")
+        return
+    value, unit, source_id, period = fields[:4]
+    if not NUMBER.match(value):
+        report.fail("R14", where, f"value '{value}' must be a plain number (no commas or units)")
+    row = indicators.get(iid)
+    if row is None:
+        return  # reported once per example as a non-priority indicator
+    if source_id != row["source_id"]:
+        report.fail("R14", where, f"{iid} comes from {row['source_id']} in data/indicators.csv, "
+                    f"not {source_id}")
+    if unit != row["unit"]:
+        report.fail("R14", where, f"unit '{unit}' does not match {iid}'s unit in "
+                    f"data/indicators.csv ('{row['unit']}')")
+    start = value_period_start(period)
+    if start is None:
+        report.fail("R14", where, f"period '{period}' must be YYYY, YYYY-Qn, YYYY-Hn or YYYY-MM")
+    elif start > today:
+        report.fail("R14", where, f"period {period} is in the future")
+
+
+def check_framework(path: Path, indicators: dict[str, dict], today: dt.date, report: Report):
+    indicator_ids = set(indicators)
     rel = "framework/framework.md"
     lines = path.read_text(encoding="utf-8-sig").splitlines()
     headings = []  # (line_no, level, text)
@@ -568,15 +625,47 @@ def check_framework(path: Path, indicator_ids: set[str], report: Report):
         where = f"{rel} '### {text}' (line {i})"
         cited = set()
         statuses = []
+        markers = {m: [] for m in EXAMPLE_MARKERS}
+        valued = set()
+        fenced = False
         for k, line in enumerate(body, start=i + 1):
             cited.update(INDICATOR_REF.findall(line))
-            m = DATA_STATUS.match(line.strip())
+            stripped = line.strip()
+            if stripped.startswith("```"):
+                fenced = not fenced
+                continue
+            looks = LOOKS_LIKE_VALUE.search(line)
+            if fenced:
+                if looks:
+                    report.fail("R14", f"{rel} line {k}", "a value line must not be inside a "
+                                "code block")
+                continue
+            m = DATA_STATUS.match(stripped)
             if m:
                 statuses.append((k, m.group(1)))
+            raw = line.rstrip()
+            for marker in EXAMPLE_MARKERS:
+                if raw == marker or raw.startswith(marker + " "):
+                    markers[marker].append((k, raw[len(marker):].strip()))
+            v = VALUE_LINE.match(raw)
+            if v:
+                valued.add(v.group(1))
+                check_value_line(k, v.group(1), v.group(2), indicators, today, report)
+            elif looks:
+                report.fail("R14", f"{rel} line {k}", "looks like a value line but is not in the "
+                            "format '- I01 | value | unit | source_id | period' (starting at the "
+                            "left margin with '- ', an upper-case ID and the '|' character)")
+        for marker, hits in markers.items():
+            if len(hits) != 1:
+                report.fail("R14", where, f"needs exactly one '{marker}' line (found {len(hits)})")
+            elif not hits[0][1]:
+                report.fail("R14", f"{rel} line {hits[0][0]}", f"'{marker}' has no text after it")
         if not cited:
             report.fail("R14", where, "cites no priority indicator by ID")
         for iid in sorted(cited - indicator_ids):
             report.fail("R14", where, f"cites {iid}, which is not in data/indicators.csv")
+        for iid in sorted((cited & indicator_ids) - valued):
+            report.fail("R14", where, f"cites {iid} but gives no value line for it")
         if len(statuses) != 1:
             report.fail("R14", where, f"needs exactly one 'Data status:' line (found {len(statuses)})")
         for k, value in statuses:

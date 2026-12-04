@@ -4,7 +4,8 @@ Run:  python -m unittest discover -s checks -v
 
 - samples/good/              a complete, correct set (SAMPLE data only, not real evidence). Must pass.
 - samples/pass/<name>/       files laid over the good set that must still pass.
-- samples/broken/<Rnn-...>/  files laid over the good set that must fail rule Rnn, and only Rnn.
+- samples/broken/<Rnn-...>/  files laid over the good set that must fail rule Rnn, and only Rnn;
+                             an optional expect.txt holds text the failure message must contain.
 - The repository's own data/ (empty tables until T1) must pass.
 """
 
@@ -53,6 +54,12 @@ class TestRules(unittest.TestCase):
             with self.subTest(overlay.name):
                 report, failed = run_overlay(overlay)
                 self.assertEqual(failed, {overlay.name[:3]}, report.failures)
+                # where given, the failure must be for the stated reason, not another one
+                expect = overlay / "expect.txt"
+                if expect.exists():
+                    wanted = expect.read_text(encoding="utf-8").strip()
+                    self.assertTrue(any(wanted in m for _, _, m in report.failures),
+                                    f"expected '{wanted}' in {report.failures}")
                 # each failure names a file, and a row where the problem is on a row
                 for rule, where, message in report.failures:
                     self.assertTrue(where.startswith(("data/", "framework/")), where)
